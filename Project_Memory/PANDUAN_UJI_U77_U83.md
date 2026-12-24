@@ -19,14 +19,8 @@ Finance mendapat daftar **Hak Tindakan** (kewajiban klinik yang belum dipakai).
 
 1. Pastikan desktop di cabang yang benar (WSL):
    ```bash
-   cd /mnt/e/Claude/Projects/sehati-emr-pos
-   git fetch origin claude/hopeful-pasteur-172ozo
-   ```
-   ```bash
-   git checkout claude/hopeful-pasteur-172ozo
-   ```
-   ```bash
-   git pull origin claude/hopeful-pasteur-172ozo
+   cd /mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos
+   git pull --ff-only origin main
    ```
    Tahap 4 **tanpa migrasi**, jadi tidak perlu `alembic upgrade head` untuk tahap ini (kalau
    desktop belum pernah menjalankan migrasi tahap 1 `20261021_0100`, jalankan dulu).
@@ -44,10 +38,7 @@ Finance mendapat daftar **Hak Tindakan** (kewajiban klinik yang belum dipakai).
    dengan kuota tindakan** + satu pasien dengan **paket series** (atau buat di layar seperti biasa).
 5. Sebelum mulai, di WSL:
    ```bash
-   cd /mnt/e/Claude/Projects/sehati-emr-pos/sehati_clinic && source .venv/bin/activate
-   ```
-   ```bash
-   python3 -m scripts.jejak_uji_ui --mulai
+   cd /mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos/sehati_clinic && ./.venv/bin/python3 -m scripts.jejak_uji_ui --mulai
    ```
 
 ## 2. Urutan — butuh DUA HARI

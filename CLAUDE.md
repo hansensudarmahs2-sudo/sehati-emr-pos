@@ -38,11 +38,10 @@ Bahasa Indonesia, kasual. Jelaskan dampak, bukan mekanisme.
 **Dev** (WSL/Ubuntu di desktop dr. Hansen — pakai `python3`, bukan `python`):
 
 ```bash
-cd /mnt/e/Claude/Projects/sehati-emr-pos/sehati_clinic
-source .venv/bin/activate
-uvicorn app.main:app --reload --port 8001     # http://localhost:8001
-mysql -e "SQL"                                # ~/.my.cnf sudah berisi kredensial
-alembic upgrade head
+cd /mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos/sehati_clinic
+./.venv/bin/python3 -m uvicorn app.main:app --reload --port 8001   # http://localhost:8001
+mysql -e "SQL"                                                    # ~/.my.cnf sudah berisi kredensial
+./.venv/bin/python3 -m alembic upgrade head
 ```
 
 **Laptop** (workspace sementara, `~/JoDerma/sehati-emr-pos`) — **aplikasi jalan di
