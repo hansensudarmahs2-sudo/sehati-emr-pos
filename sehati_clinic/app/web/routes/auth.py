@@ -37,6 +37,16 @@ router = APIRouter(tags=["Web Auth"])
 
 
 # =============================================================================
+def _get_klinik_logo_safe(db) -> tuple[str | None, str | None]:
+    """Ambil path logo klinik untuk halaman login tanpa pernah memutus render."""
+    try:
+        from app.services.klinik_config_service import KlinikConfigService
+        cfg = KlinikConfigService(db).get()
+        return getattr(cfg, "logo_path", None), getattr(cfg, "mini_logo_path", None)
+    except Exception:
+        return None, None
+
+
 # GET /web/login
 # =============================================================================
 @router.get("/login", response_class=HTMLResponse)
@@ -46,6 +56,7 @@ def login_page(request: Request, db: DbSession):
     if user is not None:
         return RedirectResponse(url="/web/dashboard", status_code=status.HTTP_303_SEE_OTHER)
 
+    logo_path, mini_logo_path = _get_klinik_logo_safe(db)
     return templates.TemplateResponse(
         request,
         "login.html",
@@ -53,6 +64,8 @@ def login_page(request: Request, db: DbSession):
             "error": None,
             "username": "",
             "klinik_nama": get_klinik_nama_safe(db),
+            "klinik_logo_path": logo_path,
+            "klinik_mini_logo_path": mini_logo_path,
             "app_name": APP_NAME,
         },
     )
@@ -76,6 +89,7 @@ def login_submit(
     allowed, retry_after = check_login_allowed(ip)
     if not allowed:
         mins = (retry_after + 59) // 60
+        logo_path, mini_logo_path = _get_klinik_logo_safe(db)
         return templates.TemplateResponse(
             request,
             "login.html",
@@ -86,6 +100,8 @@ def login_submit(
                 ),
                 "username": username,
                 "klinik_nama": get_klinik_nama_safe(db),
+                "klinik_logo_path": logo_path,
+                "klinik_mini_logo_path": mini_logo_path,
                 "app_name": APP_NAME,
             },
             status_code=429,
@@ -98,6 +114,7 @@ def login_submit(
         )
     except HTTPException as e:
         record_login_failure(ip)
+        logo_path, mini_logo_path = _get_klinik_logo_safe(db)
         return templates.TemplateResponse(
             request,
             "login.html",
@@ -105,6 +122,8 @@ def login_submit(
                 "error": e.detail,
                 "username": username,
                 "klinik_nama": get_klinik_nama_safe(db),
+                "klinik_logo_path": logo_path,
+                "klinik_mini_logo_path": mini_logo_path,
                 "app_name": APP_NAME,
             },
             status_code=200,

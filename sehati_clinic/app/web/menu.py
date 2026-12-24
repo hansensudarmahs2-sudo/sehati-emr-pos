@@ -5,7 +5,7 @@ Format menu item:
     {
         "label": str,           # nama yang tampil di sidebar
         "url": str,             # path target (mis. /web/pasien)
-        "icon": str,            # SVG path (atau emoji untuk simplicity)
+        "icon": str,            # nama symbol di /static/icons/sprite.svg (tanpa prefix "icon-")
         "active_when": str,     # path prefix untuk highlight active state
     }
 
@@ -20,49 +20,49 @@ Helper:
 MENU_PASIEN = {
     "label": "Cari Pasien",
     "url": "/web/pasien",
-    "icon": "👥",
+    "icon": "users",
     "active_when": "/web/pasien",
 }
 MENU_PASIEN_BARU = {
     "label": "Daftar Pasien Baru",
     "url": "/web/pendaftaran-pasien",
-    "icon": "➕",
+    "icon": "user-plus",
     "active_when": "/web/pendaftaran-pasien",
 }
 MENU_KUNJUNGAN_ANTRIAN = {
     "label": "Antrian Hari Ini",
     "url": "/web/kunjungan",
-    "icon": "📋",
+    "icon": "clipboard-list",
     "active_when": "/web/kunjungan",
 }
 MENU_BOOKING = {
     "label": "Booking",
     "url": "/web/booking",
-    "icon": "📅",
+    "icon": "calendar",
     "active_when": "/web/booking",
 }
 MENU_FOLLOWUP = {
     "label": "Follow-up",
     "url": "/web/followup",
-    "icon": "🔔",
+    "icon": "bell",
     "active_when": "/web/followup",
 }
 MENU_OBAT_TERTUNDA = {
     "label": "Obat Tertunda",
     "url": "/web/obat-tertunda",
-    "icon": "🚚",
+    "icon": "truck",
     "active_when": "/web/obat-tertunda",
 }
 MENU_MEMBERSHIP_AKTIVASI = {
     "label": "Aktivasi Membership",
     "url": "/web/membership-aktivasi",
-    "icon": "🎖️",
+    "icon": "award",
     "active_when": "/web/membership-aktivasi",
 }
 MENU_DOKTER_ANTRIAN = {
     "label": "Antrian Saya",
     "url": "/web/dokter/antrian",
-    "icon": "🩺",
+    "icon": "stethoscope",
     "active_when": "/web/dokter",
     "badge_status": "ANTRI_KONSULTASI",
 }
@@ -70,7 +70,7 @@ MENU_DRAF_SOAP = {
     # Draf dari apotek (konsultasi online) yang menunggu persetujuan dokter.
     "label": "Draf SOAP Apotek",
     "url": "/web/dokter/draf-soap",
-    "icon": "📝",
+    "icon": "file-edit",
     "active_when": "/web/dokter/draf-soap",
     # Angka merah di sidebar. Dihitung per dokter di build_shell_context —
     # catatan medis yang belum rampung tidak boleh menunggu tanpa ada yang tahu.
@@ -79,21 +79,21 @@ MENU_DRAF_SOAP = {
 MENU_RUANG_TINDAKAN = {
     "label": "Ruang Tindakan",
     "url": "/web/ruang-tindakan/antrian",
-    "icon": "💉",
+    "icon": "syringe",
     "active_when": "/web/ruang-tindakan",
     "badge_status": "ANTRI_TREATMENT",
 }
 MENU_KASIR = {
     "label": "Kasir / POS",
     "url": "/web/kasir/antrian",
-    "icon": "💰",
+    "icon": "wallet",
     "active_when": "/web/kasir",
     "badge_status": "ANTRI_BAYAR",
 }
 MENU_KASIR_CARI_TRANSAKSI = {
     "label": "Cari Transaksi",
     "url": "/web/kasir/cari-transaksi",
-    "icon": "🔍",
+    "icon": "search",
     "active_when": "/web/kasir/cari-transaksi",
 }
 MENU_KASIR_HAK_TINDAKAN = {
@@ -101,116 +101,116 @@ MENU_KASIR_HAK_TINDAKAN = {
     # Peran = KASIR_ROLES (lihat route `kasir_hak_tindakan`).
     "label": "Hak Tindakan",
     "url": "/web/kasir/hak-tindakan",
-    "icon": "↪",
+    "icon": "corner-down-right",
     "active_when": "/web/kasir/hak-tindakan",
 }
 MENU_KASIR_TUTUP = {
     "label": "Tutup Kasir",
     "url": "/web/kasir/tutup",
-    "icon": "🧾",
+    "icon": "receipt",
     "active_when": "/web/kasir/tutup",
 }
 MENU_APOTEK = {
     "label": "Apotek",
     "url": "/web/apotek",
-    "icon": "💊",
+    "icon": "pill",
     "active_when": "/web/apotek",
     "badge_status": "ANTRI_OBAT",
 }
 MENU_APOTEK_STOK = {
     "label": "Manajemen Stok",
     "url": "/web/apotek/stok",
-    "icon": "📦",
+    "icon": "package",
     "active_when": "/web/apotek/stok",
 }
 MENU_PRODUK = {
     "label": "Master Produk",
     "url": "/web/master/produk",
-    "icon": "📦",
+    "icon": "box",
     "active_when": "/web/master/produk",
 }
 MENU_TREATMENT = {
     "label": "Master Treatment",
     "url": "/web/master/treatment",
-    "icon": "💉",
+    "icon": "sparkles",
     "active_when": "/web/master/treatment",
 }
 MENU_DIAGNOSA = {
     "label": "Master Diagnosa",
     "url": "/web/master/diagnosa",
-    "icon": "🩺",
+    "icon": "activity",
     "active_when": "/web/master/diagnosa",
 }
 MENU_RACIKAN = {
     "label": "Formula Racikan",
     "url": "/web/master/racikan",
-    "icon": "⚗️",
+    "icon": "flask-conical",
     "active_when": "/web/master/racikan",
 }
 MENU_BAHAN = {
     "label": "Master Bahan Klinik",
     "url": "/web/master/bahan",
-    "icon": "🧪",
+    "icon": "test-tube",
     "active_when": "/web/master/bahan",
 }
 MENU_MEMBERSHIP = {
     "label": "Master Membership",
     "url": "/web/master/membership",
-    "icon": "🎖️",
+    "icon": "award",
     "active_when": "/web/master/membership",
 }
 MENU_DISTRIBUTOR = {
     "label": "Master Distributor",
     "url": "/web/master/distributor",
-    "icon": "🚚",
+    "icon": "truck",
     "active_when": "/web/master/distributor",
 }
 MENU_LOKASI = {
     "label": "Lokasi Pengiriman",
     "url": "/web/master/lokasi-pengiriman",
-    "icon": "📍",
+    "icon": "map-pin",
     "active_when": "/web/master/lokasi-pengiriman",
 }
 MENU_PEMESANAN = {
     "label": "Pemesanan / PO",
     "url": "/web/pengadaan/pemesanan",
-    "icon": "📋",
+    "icon": "shopping-cart",
     "active_when": "/web/pengadaan/pemesanan",
 }
 MENU_OPNAME = {
     "label": "Stock Opname",
     "url": "/web/pengadaan/opname",
-    "icon": "✓",
+    "icon": "check-square",
     "active_when": "/web/pengadaan/opname",
 }
 MENU_RETUR = {
     "label": "Retur Produk",
     "url": "/web/pengadaan/retur",
-    "icon": "↩",
+    "icon": "undo-2",
     "active_when": "/web/pengadaan/retur",
 }
 MENU_MUTASI = {
     "label": "History Mutasi",
     "url": "/web/pengadaan/mutasi",
-    "icon": "📊",
+    "icon": "arrow-left-right",
     "active_when": "/web/pengadaan/mutasi",
 }
 MENU_REPORTS = {
     "label": "Rekap & Laporan",
     "url": "/web/reports",
-    "icon": "📊",
+    "icon": "bar-chart-3",
     "active_when": "/web/reports",
 }
 MENU_EXPORT = {
     "label": "Raw Data Export",
     "url": "/web/export",
-    "icon": "📥",
+    "icon": "download",
     "active_when": "/web/export",
 }
 MENU_FINANCE_EXPORT = {
     "label": "Export ke Finance",
     "url": "/web/finance-export",
-    "icon": "📤",
+    "icon": "upload",
     "active_when": "/web/finance-export",
 }
 MENU_CLINICAL_EXPORT = {
@@ -220,26 +220,26 @@ MENU_CLINICAL_EXPORT = {
     # Hanya Owner/Superadmin.
     "label": "Export Paket Klinis",
     "url": "/web/clinical-export",
-    "icon": "🧬",
+    "icon": "dna",
     "active_when": "/web/clinical-export",
 }
 MENU_SETTINGS_KLINIK = {
     "label": "Profil Klinik",
     "url": "/web/settings/klinik",
-    "icon": "🏥",
+    "icon": "building-2",
     "active_when": "/web/settings",
 }
 MENU_STAF = {
     "label": "Kelola Staf",
     "url": "/web/staf",
-    "icon": "👤",
+    "icon": "user-cog",
     "active_when": "/web/staf",
 }
 MENU_TEBUS_RESEP = {
     # Kanal penebusan resep di apotek: resep luar, konsultasi online, tebus lanjut.
     "label": "Tebus Resep",
     "url": "/web/apotek/tebus-resep",
-    "icon": "🧾",
+    "icon": "file-text",
     "active_when": "/web/apotek/tebus-resep",
 }
 MENU_AUDIT_PASIEN = {
@@ -247,13 +247,13 @@ MENU_AUDIT_PASIEN = {
     # untuk Owner/Superadmin: layarnya menampilkan data beberapa pasien berdampingan.
     "label": "Audit ID Pasien",
     "url": "/web/audit-pasien",
-    "icon": "🪪",
+    "icon": "id-card",
     "active_when": "/web/audit-pasien",
 }
 MENU_PROFIL = {
     "label": "Profil & Password",
     "url": "/web/profil",
-    "icon": "⚙️",
+    "icon": "settings",
     "active_when": "/web/profil",
 }
 

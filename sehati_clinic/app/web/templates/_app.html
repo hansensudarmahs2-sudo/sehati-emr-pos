@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{% block title %}{{ klinik_nama }}{% endblock %}</title>
 <link rel="stylesheet" href="/static/css/app.css">
-<link rel="stylesheet" href="/static/css/theme-royal-teal.css?v=6">
+<link rel="stylesheet" href="/static/css/theme-royal-teal.css?v=9">
     <link rel="icon" href="/static/favicon.png">
     <link rel="apple-touch-icon" href="/static/icon-192.png">
     <link rel="manifest" href="/manifest.webmanifest">
@@ -59,6 +59,9 @@
 </style>
 </head>
 <body class="theme-rt bg-slate-50 text-slate-900 antialiased">
+<script>try{if(localStorage.getItem("sehati_sidebar_collapsed")==="1")document.body.classList.add("sidebar-collapsed");}catch(e){}</script>
+<div id="app-htmx-bar" aria-hidden="true"></div>
+<div id="app-toast-stack" aria-live="polite"></div>
 <div class="flex h-screen">
 
     <aside id="app-sidebar" class="w-64 bg-white border-r border-slate-200 flex flex-col flex-shrink-0">
@@ -72,9 +75,12 @@
                     {{ (klinik_nama or "K")[0]|upper }}
                 </div>
                 {% endif %}
-                <div class="min-w-0">
+                <div class="min-w-0" data-brand-text>
                     <div class="font-semibold text-slate-800 leading-tight truncate">{{ klinik_nama }}</div>
-                    <div class="text-xs text-slate-500">🏠 Dashboard</div>
+                    <div class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
+                        <svg width="12" height="12" aria-hidden="true" class="flex-shrink-0"><use href="/static/icons/sprite.svg#icon-home"></use></svg>
+                        <span>Dashboard</span>
+                    </div>
                 </div>
             </div>
         </a>
@@ -89,12 +95,15 @@
                     {% for item in group["items"] %}
                     {% set is_active = current_path and current_path.startswith(item.active_when) %}
                     <a href="{{ item.url }}"
+                       title="{{ item.label }}"
+                       data-group="{{ group.group }}"
+                       data-icon="{{ item.icon }}"
                        class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition
                               {% if is_active %}bg-blue-50 text-blue-700 font-medium{% else %}text-slate-700 hover:bg-slate-50{% endif %}">
-                        <span class="text-lg">{{ item.icon }}</span>
-                        <span>{{ item.label }}</span>
+                        <svg width="18" height="18" aria-hidden="true" class="flex-shrink-0" data-nav-icon><use href="/static/icons/sprite.svg#icon-{{ item.icon }}"></use></svg>
+                        <span class="truncate" data-nav-label>{{ item.label }}</span>
                         {% if item.badge_status and badge_counts is defined and badge_counts.get(item.badge_status, 0) > 0 %}
-                        <span style="margin-left:auto;background:#ef4444;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;line-height:1;">{{ badge_counts.get(item.badge_status) }}</span>
+                        <span data-nav-badge style="margin-left:auto;background:#ef4444;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;line-height:1;">{{ badge_counts.get(item.badge_status) }}</span>
                         {% endif %}
                     </a>
                     {% endfor %}
@@ -104,16 +113,20 @@
         </nav>
 
         <div class="border-t border-slate-200 px-3 py-3">
+            {% set _sb_parts = (user.nama_staf or "S").replace("dr.", "").replace("Dr.", "").strip().split() %}
+            {% set _sb_init = ((_sb_parts[0][0] ~ (_sb_parts[1][0] if _sb_parts|length > 1 else (_sb_parts[0][1] if _sb_parts[0]|length > 1 else "")))|upper) if _sb_parts else "S" %}
             <div class="flex items-center gap-3 px-2 py-2">
-                <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-sm">👤</div>
-                <div class="flex-1 min-w-0">
+                <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold flex-shrink-0" title="{{ user.nama_staf }}">
+                    {{ _sb_init }}
+                </div>
+                <div class="flex-1 min-w-0" data-user-text>
                     <div class="font-medium text-slate-800 text-sm truncate">{{ user.nama_staf }}</div>
                     <div class="text-xs text-slate-500 truncate">{{ user.role.value if user.role.value is defined else user.role }}</div>
                 </div>
                 <form method="POST" action="/web/logout" class="inline-flex">
                     {{ csrf_input(request) }}
-                    <button type="submit" class="text-xs text-slate-500 hover:text-red-600 transition bg-transparent border-0 cursor-pointer p-0" title="Logout">
-                        🚪
+                    <button type="submit" class="text-xs text-slate-500 hover:text-red-600 transition bg-transparent border-0 cursor-pointer p-1 rounded" title="Logout" aria-label="Logout">
+                        <svg width="17" height="17" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-log-out"></use></svg>
                     </button>
                 </form>
             </div>
@@ -126,7 +139,14 @@
                 <button type="button" id="app-nav-toggle"
                         onclick="document.body.classList.toggle('nav-open')"
                         aria-label="Menu" title="Menu"
-                        style="width:38px; height:38px; flex-shrink:0; border:1px solid #e2e8f0; border-radius:.5rem; background:#fff; cursor:pointer; font-size:1.25rem; line-height:1;">☰</button>
+                        style="width:38px; height:38px; flex-shrink:0; border:1px solid #e2e8f0; border-radius:.5rem; background:#fff; cursor:pointer; color:#334155;">
+                    <svg width="20" height="20" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-menu"></use></svg>
+                </button>
+                <button type="button" id="app-sidebar-toggle" data-sidebar-toggle
+                        aria-label="Lipat / lebarkan sidebar" title="Lipat / lebarkan sidebar">
+                    <svg width="18" height="18" aria-hidden="true" data-sidebar-icon-close><use href="/static/icons/sprite.svg#icon-panel-left-close"></use></svg>
+                    <svg width="18" height="18" aria-hidden="true" data-sidebar-icon-open><use href="/static/icons/sprite.svg#icon-panel-left-open"></use></svg>
+                </button>
                 <div class="min-w-0">
                     <h1 class="text-lg font-semibold text-slate-800 truncate">{% block page_title %}{% endblock %}</h1>
                     {% if page_subtitle %}
@@ -135,6 +155,11 @@
                 </div>
             </div>
             <div class="flex items-center gap-3 text-xs text-slate-500">
+                <button type="button" id="app-cmdk-open" data-cmdk-trigger title="Cari cepat menu atau pasien (Ctrl+K)">
+                    <svg width="15" height="15" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-search"></use></svg>
+                    <span data-cmdk-label>Cari cepat…</span>
+                    <span data-cmdk-kbd>Ctrl+K</span>
+                </button>
                 {% set _role = user.role.value if user.role.value is defined else user.role %}
                 {% if _role == "Owner" %}
                 <a href="/docs" target="_blank" class="hover:text-blue-600">Swagger UI</a>
@@ -142,23 +167,23 @@
                 {% endif %}
                 {% if can_obat_tertunda is defined and can_obat_tertunda %}
                 <a href="/web/obat-tertunda" title="Notifikasi — Obat Tertunda"
-                   style="position:relative;display:inline-flex;align-items:center;font-size:1.15rem;line-height:1;text-decoration:none">
-                    🔔
+                   data-header-icon-btn
+                   style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;text-decoration:none">
+                    <svg width="18" height="18" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-bell"></use></svg>
                     {% if obat_tertunda is defined and obat_tertunda.total and obat_tertunda.total > 0 %}
-                    <span style="position:absolute;top:-6px;right:-8px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;padding:0 4px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;line-height:1;">{{ obat_tertunda.total }}</span>
+                    <span style="position:absolute;top:1px;right:1px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;padding:0 4px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;line-height:1;">{{ obat_tertunda.total }}</span>
                     {% endif %}
                 </a>
-                <span>·</span>
                 {% endif %}
                 {% if can_membership_aktivasi is defined and can_membership_aktivasi %}
                 <a href="/web/membership-aktivasi" title="Membership — Menunggu Aktivasi"
-                   style="position:relative;display:inline-flex;align-items:center;font-size:1.15rem;line-height:1;text-decoration:none">
-                    🎖️
+                   data-header-icon-btn
+                   style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;text-decoration:none">
+                    <svg width="18" height="18" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-award"></use></svg>
                     {% if membership_aktivasi is defined and membership_aktivasi.total and membership_aktivasi.total > 0 %}
-                    <span style="position:absolute;top:-6px;right:-8px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;padding:0 4px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;line-height:1;">{{ membership_aktivasi.total }}</span>
+                    <span style="position:absolute;top:1px;right:1px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;padding:0 4px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;line-height:1;">{{ membership_aktivasi.total }}</span>
                     {% endif %}
                 </a>
-                <span>·</span>
                 {% endif %}
                 <div class="text-right">
                     <div class="font-medium text-slate-700">{{ user.nama_staf }}</div>
@@ -176,12 +201,185 @@
 </div>
 
 <div id="app-nav-backdrop" onclick="document.body.classList.remove('nav-open')"></div>
+
+<!-- Quick-Search Command Palette (Ctrl+K) -->
+<div id="app-cmdk-overlay" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+  <div id="app-cmdk-box">
+    <div id="app-cmdk-head">
+      <svg width="18" height="18" aria-hidden="true" style="color:#64748b;flex-shrink:0"><use href="/static/icons/sprite.svg#icon-search"></use></svg>
+      <input type="text" id="app-cmdk-input" autocomplete="off" placeholder="Ketik nama menu atau nama/RM pasien…">
+      <span data-cmdk-kbd>Esc</span>
+    </div>
+    <div id="app-cmdk-list"></div>
+    <div id="app-cmdk-foot">
+      <span>↑↓ pilih · Enter buka</span>
+      <span>Ctrl+K</span>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
     // Tutup drawer nav dgn Escape (HP)
     document.addEventListener("keydown", function(e){
         if (e.key === "Escape") document.body.classList.remove("nav-open");
     });
+
+    // Collapsible sidebar (desktop) — simpan di localStorage
+    var sbBtn = document.getElementById("app-sidebar-toggle");
+    if (sbBtn) {
+        sbBtn.addEventListener("click", function(){
+            var collapsed = document.body.classList.toggle("sidebar-collapsed");
+            try { localStorage.setItem("sehati_sidebar_collapsed", collapsed ? "1" : "0"); } catch(e){}
+        });
+    }
+
+    // Quick-Search Command Palette (Ctrl+K)
+    var overlay = document.getElementById("app-cmdk-overlay");
+    var input = document.getElementById("app-cmdk-input");
+    var listEl = document.getElementById("app-cmdk-list");
+    var openBtn = document.getElementById("app-cmdk-open");
+    if (!overlay || !input || !listEl) return;
+
+    var items = [{ label: "Dashboard", url: "/web/dashboard", group: "Utama", icon: "home" }];
+    var canSearchPasien = false;
+    document.querySelectorAll("#app-sidebar nav a[href]").forEach(function(a){
+        var url = a.getAttribute("href") || "";
+        var label = (a.getAttribute("title") || a.textContent || "").trim();
+        var group = a.getAttribute("data-group") || "";
+        var icon = a.getAttribute("data-icon") || "search";
+        if (url === "/web/pasien") canSearchPasien = true;
+        items.push({ label: label, url: url, group: group, icon: icon });
+    });
+
+    var selIdx = 0;
+    function escHtml(s){
+        return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function render(q){
+        var term = (q || "").trim().toLowerCase();
+        var filtered = items.filter(function(it){
+            if (!term) return true;
+            return it.label.toLowerCase().indexOf(term) !== -1 || it.group.toLowerCase().indexOf(term) !== -1;
+        }).slice(0, 12);
+
+        if (term && canSearchPasien) {
+            filtered.push({
+                label: 'Cari Pasien: "' + q.trim() + '"',
+                url: "/web/pasien?keyword=" + encodeURIComponent(q.trim()),
+                group: "Pasien",
+                icon: "users"
+            });
+        }
+
+        if (!filtered.length) {
+            listEl.innerHTML = '<div style="padding:20px;text-align:center;color:#94a3b8;font-size:13px;">Tidak ada hasil cocok.</div>';
+            selIdx = 0;
+            return;
+        }
+        if (selIdx >= filtered.length) selIdx = 0;
+        listEl.innerHTML = filtered.map(function(it, idx){
+            return '<a href="' + escHtml(it.url) + '" class="' + (idx === selIdx ? 'is-selected' : '') + '">'
+                + '<svg width="16" height="16" aria-hidden="true" style="flex-shrink:0"><use href="/static/icons/sprite.svg#icon-' + escHtml(it.icon) + '"></use></svg>'
+                + '<span>' + escHtml(it.label) + '</span>'
+                + '<span data-cmdk-group>' + escHtml(it.group) + '</span>'
+                + '</a>';
+        }).join("");
+    }
+    function openCmdk(){
+        overlay.classList.add("open");
+        input.value = "";
+        selIdx = 0;
+        render("");
+        setTimeout(function(){ input.focus(); }, 10);
+    }
+    function closeCmdk(){
+        overlay.classList.remove("open");
+    }
+    if (openBtn) openBtn.addEventListener("click", openCmdk);
+    overlay.addEventListener("click", function(e){ if (e.target === overlay) closeCmdk(); });
+    input.addEventListener("input", function(){ selIdx = 0; render(input.value); });
+    input.addEventListener("keydown", function(e){
+        var links = listEl.querySelectorAll("a");
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            if (links.length) { selIdx = (selIdx + 1) % links.length; render(input.value); }
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            if (links.length) { selIdx = (selIdx - 1 + links.length) % links.length; render(input.value); }
+        } else if (e.key === "Enter") {
+            e.preventDefault();
+            var active = links[selIdx];
+            if (active) location.href = active.getAttribute("href");
+        } else if (e.key === "Escape") {
+            e.preventDefault();
+            closeCmdk();
+        }
+    });
+    document.addEventListener("keydown", function(e){
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            if (overlay.classList.contains("open")) closeCmdk();
+            else openCmdk();
+        } else if (e.key === "Escape" && overlay.classList.contains("open")) {
+            closeCmdk();
+        }
+    });
+
+    // HTMX Top Progress Bar (lewati silent polling `every Ns`)
+    var bar = document.getElementById("app-htmx-bar");
+    var pending = 0;
+    function isPolling(evt){
+        var el = evt.detail && evt.detail.elt;
+        var trig = el && el.getAttribute && el.getAttribute("hx-trigger");
+        return !!(trig && trig.indexOf("every") !== -1);
+    }
+    if (bar) {
+        document.body.addEventListener("htmx:beforeRequest", function(evt){
+            if (isPolling(evt)) return;
+            pending++;
+            bar.classList.remove("is-done");
+            bar.classList.add("is-loading");
+        });
+        function finishBar(evt){
+            if (isPolling(evt)) return;
+            pending = Math.max(0, pending - 1);
+            if (pending === 0) {
+                bar.classList.remove("is-loading");
+                bar.classList.add("is-done");
+                setTimeout(function(){ bar.classList.remove("is-done"); }, 260);
+            }
+        }
+        document.body.addEventListener("htmx:afterRequest", finishBar);
+        document.body.addEventListener("htmx:responseError", finishBar);
+    }
+
+    // Floating Auto-Dismiss Toast untuk flash sukses (✓ ...)
+    var stack = document.getElementById("app-toast-stack");
+    if (stack) {
+        document.querySelectorAll("main .bg-emerald-50.border-emerald-200").forEach(function(banner){
+            var txt = (banner.textContent || "").trim();
+            if (!txt.startsWith("✓")) return;
+            var msg = txt.replace(/^✓\s*/, "");
+            banner.style.display = "none";
+            var toast = document.createElement("div");
+            toast.className = "rt-toast";
+            toast.innerHTML = '<svg width="18" height="18" aria-hidden="true" style="flex-shrink:0;margin-top:1px;color:#059669"><use href="/static/icons/sprite.svg#icon-check-circle-2"></use></svg>'
+                + '<span>' + escHtml(msg) + '</span>'
+                + '<button type="button" aria-label="Tutup">&times;</button>';
+            stack.appendChild(toast);
+            var timer = null;
+            function dismiss(){
+                if (timer) clearTimeout(timer);
+                toast.classList.add("is-hiding");
+                setTimeout(function(){ toast.remove(); }, 250);
+            }
+            toast.querySelector("button").addEventListener("click", dismiss);
+            toast.addEventListener("mouseenter", function(){ if (timer) clearTimeout(timer); });
+            toast.addEventListener("mouseleave", function(){ timer = setTimeout(dismiss, 2200); });
+            timer = setTimeout(dismiss, 4500);
+        });
+    }
 })();
 </script>
 

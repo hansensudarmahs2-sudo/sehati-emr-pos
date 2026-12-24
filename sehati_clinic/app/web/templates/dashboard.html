@@ -3,26 +3,52 @@
 {% block page_title %}Dashboard{% endblock %}
 
 {% block page_content %}
+{% set _icon_map = {
+    "💵": "banknote",
+    "💰": "wallet",
+    "👥": "users",
+    "📋": "clipboard-list",
+    "✅": "check-circle-2",
+    "✓": "check-circle-2",
+    "🩺": "stethoscope",
+    "💉": "syringe",
+    "💊": "pill",
+    "🧾": "receipt",
+    "📉": "trending-down",
+    "📊": "bar-chart-3",
+    "🛒": "shopping-cart",
+    "➕": "user-plus",
+    "🔍": "search",
+    "⏳": "clock",
+    "🚚": "truck",
+    "🎖️": "award",
+    "⚠": "alert-triangle",
+    "⚠️": "alert-triangle"
+} %}
+{% set _u_parts = (user.nama_staf or "S").replace("dr.", "").replace("Dr.", "").strip().split() %}
+{% set _u_init = ((_u_parts[0][0] ~ (_u_parts[1][0] if _u_parts|length > 1 else (_u_parts[0][1] if _u_parts[0]|length > 1 else "")))|upper) if _u_parts else "S" %}
 <div class="max-w-7xl">
 
     {# Show error if dashboard service crashed — debug aid #}
     {% if stats._error %}
-    <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">
-        ⚠ <strong>Dashboard service error:</strong> <code class="text-xs">{{ stats._error }}</code>
+    <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm flex items-center gap-2">
+        <svg width="16" height="16" aria-hidden="true" class="flex-shrink-0"><use href="/static/icons/sprite.svg#icon-alert-triangle"></use></svg>
+        <span><strong>Dashboard service error:</strong> <code class="text-xs">{{ stats._error }}</code></span>
     </div>
     {% endif %}
 
     {# Welcome card #}
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-4 flex items-center justify-between">
-        <div class="flex items-start gap-3">
-            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-2xl">👋</div>
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full text-base" data-avatar-monogram="L">{{ _u_init }}</div>
             <div>
                 <h2 class="text-xl font-bold text-slate-800">Hai, {{ user.nama_staf }}!</h2>
                 <p class="text-slate-600 text-sm">Login sebagai <strong>{{ user.role.value if user.role.value is defined else user.role }}</strong> · {{ today_label }}</p>
             </div>
         </div>
-        <a href="/web/dashboard" class="text-sm px-3 py-1.5 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition flex items-center gap-1.5">
-            🔄 Refresh
+        <a href="/web/dashboard" class="text-sm px-3 py-1.5 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition flex items-center gap-1.5 flex-shrink-0">
+            <svg width="15" height="15" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-refresh-cw"></use></svg>
+            <span>Refresh</span>
         </a>
     </div>
 
@@ -30,10 +56,13 @@
     {% if stats.kpi %}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
         {% for k in stats.kpi %}
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
-            <div class="flex items-center justify-between mb-2">
-                <div class="text-xs text-slate-500 uppercase tracking-wider">{{ k.label }}</div>
-                <div class="text-2xl">{{ k.icon }}</div>
+        {% set _k_icon = _icon_map.get(k.icon, "activity") %}
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5" data-kpi-card="{{ 'money' if k.value_money is defined else 'stat' }}">
+            <div class="flex items-center justify-between mb-3">
+                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ k.label }}</div>
+                <span data-icon-badge="{{ k.color or 'teal' }}">
+                    <svg width="18" height="18" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-{{ _k_icon }}"></use></svg>
+                </span>
             </div>
             {% if k.value_money is defined %}
             <div class="text-2xl font-bold text-{{ k.color }}-700">
@@ -54,14 +83,17 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
         {% for a in stats.alerts %}
         {% if a %}
+        {% set _a_icon = _icon_map.get(a.icon, "alert-triangle") %}
         <a href="{{ a.url }}" class="block bg-white border border-{{ 'red' if a.severity == 'high' else 'amber' }}-200 rounded-xl p-4 hover:shadow-md transition">
             <div class="flex items-center gap-3">
-                <div class="text-3xl">{{ a.icon }}</div>
-                <div class="flex-1">
+                <span data-icon-badge="{{ 'red' if a.severity == 'high' else 'amber' }}">
+                    <svg width="19" height="19" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-{{ _a_icon }}"></use></svg>
+                </span>
+                <div class="flex-1 min-w-0">
                     <div class="text-xs text-slate-500 uppercase">{{ a.label }}</div>
                     <div class="text-2xl font-bold text-{{ 'red' if a.severity == 'high' else 'amber' }}-700">{{ a.count }}</div>
                 </div>
-                <div class="text-slate-400">→</div>
+                <svg width="16" height="16" aria-hidden="true" class="text-slate-400 flex-shrink-0"><use href="/static/icons/sprite.svg#icon-arrow-right"></use></svg>
             </div>
         </a>
         {% endif %}
@@ -75,12 +107,14 @@
     {% set _ot_hi = obat_tertunda.overdue and obat_tertunda.overdue > 0 %}
     <a href="/web/obat-tertunda" class="block bg-white border border-{{ 'red' if _ot_hi else 'amber' }}-200 rounded-xl p-4 hover:shadow-md transition mb-4">
         <div class="flex items-center gap-3">
-            <div class="text-3xl">🚚</div>
+            <span data-icon-badge="{{ 'red' if _ot_hi else 'amber' }}">
+                <svg width="19" height="19" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-truck"></use></svg>
+            </span>
             <div class="flex-1">
                 <div class="text-xs text-slate-500 uppercase">Obat belum diserahkan / dikirim</div>
                 <div class="text-2xl font-bold text-{{ 'red' if _ot_hi else 'amber' }}-700">{{ obat_tertunda.total }}{% if _ot_hi %} <span class="text-sm font-medium">({{ obat_tertunda.overdue }} jatuh tempo)</span>{% endif %}</div>
             </div>
-            <div class="text-slate-400">→</div>
+            <svg width="16" height="16" aria-hidden="true" class="text-slate-400 flex-shrink-0"><use href="/static/icons/sprite.svg#icon-arrow-right"></use></svg>
         </div>
     </a>
     {% endif %}
@@ -89,12 +123,14 @@
     {% if can_membership_aktivasi is defined and can_membership_aktivasi and membership_aktivasi is defined and membership_aktivasi.total and membership_aktivasi.total > 0 %}
     <a href="/web/membership-aktivasi" class="block bg-white border border-blue-200 rounded-xl p-4 hover:shadow-md transition mb-4">
         <div class="flex items-center gap-3">
-            <div class="text-3xl">🎖️</div>
+            <span data-icon-badge="teal">
+                <svg width="19" height="19" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-award"></use></svg>
+            </span>
             <div class="flex-1">
                 <div class="text-xs text-slate-500 uppercase">Membership menunggu aktivasi</div>
                 <div class="text-2xl font-bold text-blue-700">{{ membership_aktivasi.total }}</div>
             </div>
-            <div class="text-slate-400">→</div>
+            <svg width="16" height="16" aria-hidden="true" class="text-slate-400 flex-shrink-0"><use href="/static/icons/sprite.svg#icon-arrow-right"></use></svg>
         </div>
     </a>
     {% endif %}
@@ -103,12 +139,18 @@
     {% if stats.antrian_per_stage %}
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-4">
         <h3 class="text-base font-semibold text-slate-800 mb-3 flex items-center gap-2">
-            <span>📊</span> Antrian per Tahap Hari Ini
+            <svg width="18" height="18" aria-hidden="true" class="text-blue-600"><use href="/static/icons/sprite.svg#icon-bar-chart-3"></use></svg>
+            <span>Antrian per Tahap Hari Ini</span>
         </h3>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             {% for st in stats.antrian_per_stage %}
+            {% set _st_icon = _icon_map.get(st.icon, "clipboard-list") %}
             <div class="border border-{{ st.color }}-200 bg-{{ st.color }}-50/30 rounded-lg p-3 text-center">
-                <div class="text-2xl mb-1">{{ st.icon }}</div>
+                <div class="flex justify-center mb-1.5">
+                    <span data-icon-badge="{{ st.color or 'teal' }}" style="width:32px;height:32px;border-radius:8px;">
+                        <svg width="16" height="16" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-{{ _st_icon }}"></use></svg>
+                    </span>
+                </div>
                 <div class="text-xs text-slate-600 uppercase">{{ st.label }}</div>
                 <div class="text-2xl font-bold text-{{ st.color }}-700 mt-1">{{ st.count }}</div>
             </div>
@@ -121,7 +163,8 @@
     {% if stats.recent_activity %}
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-4">
         <h3 class="text-base font-semibold text-slate-800 mb-3 flex items-center gap-2">
-            <span>📋</span> Kunjungan Terakhir Hari Ini
+            <svg width="18" height="18" aria-hidden="true" class="text-blue-600"><use href="/static/icons/sprite.svg#icon-clipboard-list"></use></svg>
+            <span>Kunjungan Terakhir Hari Ini</span>
         </h3>
         {% if stats.recent_activity %}
         <table class="w-full text-sm">
@@ -159,16 +202,18 @@
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-4">
         <div class="flex items-center justify-between mb-3">
             <h3 class="text-base font-semibold text-slate-800 flex items-center gap-2">
-                <span>⚠</span> Void Pembayaran Hari Ini
+                <svg width="18" height="18" aria-hidden="true" class="text-amber-600"><use href="/static/icons/sprite.svg#icon-alert-triangle"></use></svg>
+                <span>Void Pembayaran Hari Ini</span>
             </h3>
             <a href="/web/reports/void"
-               class="text-xs text-blue-600 hover:text-blue-800 font-medium">
-                Lihat Laporan Lengkap →
+               class="text-xs text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1">
+                <span>Lihat Laporan Lengkap</span>
+                <svg width="13" height="13" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-arrow-right"></use></svg>
             </a>
         </div>
         {% if stats.void_today.count == 0 %}
-        <div class="flex items-center gap-3 py-4 text-sm text-emerald-700 bg-emerald-50 rounded-lg px-4">
-            <span class="text-xl">✅</span>
+        <div class="flex items-center gap-3 py-3 text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-4">
+            <svg width="18" height="18" aria-hidden="true" class="flex-shrink-0"><use href="/static/icons/sprite.svg#icon-check-circle-2"></use></svg>
             <span>Tidak ada void hari ini.</span>
         </div>
         {% else %}
@@ -218,13 +263,17 @@
     {% if stats.shortcuts %}
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-4">
         <h3 class="text-base font-semibold text-slate-800 mb-3 flex items-center gap-2">
-            <span>⚡</span> Akses Cepat
+            <svg width="18" height="18" aria-hidden="true" class="text-blue-600"><use href="/static/icons/sprite.svg#icon-zap"></use></svg>
+            <span>Akses Cepat</span>
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             {% for s in stats.shortcuts %}
+            {% set _s_icon = _icon_map.get(s.icon, "arrow-right") %}
             <a href="{{ s.url }}"
                class="flex items-center gap-3 p-4 border border-{{ s.color }}-200 bg-{{ s.color }}-50/30 rounded-lg hover:bg-{{ s.color }}-50 hover:shadow-md transition">
-                <span class="text-2xl">{{ s.icon }}</span>
+                <span data-icon-badge="{{ s.color or 'teal' }}">
+                    <svg width="18" height="18" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-{{ _s_icon }}"></use></svg>
+                </span>
                 <span class="font-medium text-slate-800 text-sm">{{ s.label }}</span>
             </a>
             {% endfor %}
@@ -235,14 +284,17 @@
     {# Menu groups full — always show for navigation #}
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
         <h3 class="text-base font-semibold text-slate-800 mb-3 flex items-center gap-2">
-            <span>🗂</span> Semua Menu
+            <svg width="18" height="18" aria-hidden="true" class="text-blue-600"><use href="/static/icons/sprite.svg#icon-layout-grid"></use></svg>
+            <span>Semua Menu</span>
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {% for group in menu_groups %}
             {% for item in group["items"] %}
             <a href="{{ item.url }}"
                class="flex items-center gap-3 p-3 border border-slate-200 rounded-lg hover:border-blue-300 hover:bg-blue-50/50 transition">
-                <span class="text-xl">{{ item.icon }}</span>
+                <span class="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-blue-600 flex-shrink-0">
+                    <svg width="18" height="18" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-{{ item.icon }}"></use></svg>
+                </span>
                 <div>
                     <div class="font-medium text-slate-800 text-sm">{{ item.label }}</div>
                     <div class="text-xs text-slate-500">{{ group.group }}</div>

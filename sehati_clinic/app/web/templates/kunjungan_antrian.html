@@ -12,14 +12,18 @@
     <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">⚠ {{ flash_error }}</div>
     {% endif %}
 
-    <div class="flex items-center justify-between mb-4">
-        <div class="text-sm text-slate-500">
-            Auto-refresh setiap 10 detik.
-            <span id="last-updated" class="font-mono text-xs ml-2"></span>
+    <div class="flex items-center justify-between mb-4 gap-3 flex-wrap">
+        <div class="flex items-center gap-2 text-sm text-slate-500">
+            <span data-live-pill>
+                <span data-live-dot></span>
+                <span>Live · 10 dtk</span>
+            </span>
+            <span id="last-updated" class="font-mono text-xs text-slate-500"></span>
         </div>
         <button hx-get="/web/kunjungan/list" hx-target="#antrian-content" hx-swap="innerHTML"
-            class="text-sm px-3 py-1.5 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition flex items-center gap-2">
-            🔄 Refresh Sekarang
+            class="text-sm px-3 py-1.5 border border-slate-300 text-slate-700 bg-white rounded-lg hover:bg-slate-50 transition flex items-center gap-1.5">
+            <svg width="15" height="15" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-refresh-cw"></use></svg>
+            <span>Refresh Sekarang</span>
         </button>
     </div>
 
@@ -28,7 +32,9 @@
          hx-trigger="load, every 10s"
          hx-swap="innerHTML">
         <div class="bg-white rounded-xl border border-slate-200 p-12 text-center text-slate-400">
-            <div class="text-3xl mb-2">⏳</div>
+            <div class="flex justify-center mb-2 text-blue-600">
+                <svg width="24" height="24" aria-hidden="true" data-spin><use href="/static/icons/sprite.svg#icon-refresh-cw"></use></svg>
+            </div>
             Memuat antrian…
         </div>
     </div>

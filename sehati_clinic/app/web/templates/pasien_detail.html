@@ -25,15 +25,16 @@
     {% endif %}
 
     {# Header card — identitas #}
+    {% set _p_parts = (pasien.nama or "P").strip().split() %}
+    {% set _p_init = ((_p_parts[0][0] ~ (_p_parts[1][0] if _p_parts|length > 1 else (_p_parts[0][1] if _p_parts[0]|length > 1 else "")))|upper) if _p_parts else "P" %}
+    {% set _p_av = "L" if pasien.jenis_kelamin == "L" else ("P" if pasien.jenis_kelamin == "P" else "N") %}
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
-        <div class="flex items-start justify-between">
+        <div class="flex items-start justify-between gap-4 flex-wrap">
             <div class="flex items-start gap-4">
-                <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-2xl">
-                    {% if pasien.jenis_kelamin == "L" %}👨{% elif pasien.jenis_kelamin == "P" %}👩{% else %}👤{% endif %}
-                </div>
+                <div class="w-16 h-16 rounded-full text-xl" data-avatar-monogram="{{ _p_av }}">{{ _p_init }}</div>
                 <div>
                     <h2 class="text-2xl font-bold text-slate-800">{{ pasien.nama }}</h2>
-                    <div class="flex items-center gap-3 mt-1 text-sm text-slate-600">
+                    <div class="flex items-center gap-3 mt-1 text-sm text-slate-600 flex-wrap">
                         {# Dua nomor, label TEGAS: keduanya berawalan JJ- dan mudah tertukar
                            saat disalin ke Omnicare (JJ-261005-001 vs JJ-8123). #}
                         <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded" title="Nomor RM Sehati">Sehati {{ pasien.no_rm }}</span>
@@ -47,27 +48,35 @@
                     </div>
                 </div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
                 {% if pasien.tipe_membership == "VVIP" %}
-                <span class="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-sm font-medium">⭐⭐ VVIP</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
+                    <svg width="13" height="13" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-crown"></use></svg>
+                    <span>VVIP</span>
+                </span>
                 {% elif pasien.tipe_membership == "VIP" %}
-                <span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-sm font-medium">⭐ VIP</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">
+                    <svg width="13" height="13" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-award"></use></svg>
+                    <span>VIP</span>
+                </span>
                 {% else %}
-                <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-sm">{{ pasien.tipe_membership or "REGULAR" }}</span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">{{ pasien.tipe_membership or "REGULAR" }}</span>
                 {% endif %}
                 {# Data polos untuk disalin ke Omnicare — NIK tampil LENGKAP di sana, jadi
                    pagarnya sama dengan form edit (FO/Admin/Owner/Superadmin). #}
                 {% set _ur_om = (user.role.value if user.role.value is defined else user.role)|string|upper %}
                 {% if _ur_om in ["FO", "ADMIN", "OWNER", "SUPERADMIN"] %}
                 <a href="/web/pasien/{{ pasien.id_pasien }}/omnicare"
-                   class="inline-flex items-center px-3 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-medium hover:bg-amber-100 border border-amber-200">
-                    📋 Data untuk Omnicare
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 text-xs font-medium hover:bg-amber-100 border border-amber-200">
+                    <svg width="14" height="14" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-clipboard-list"></use></svg>
+                    <span>Data untuk Omnicare</span>
                 </a>
                 {% endif %}
                 {# #362E - Link ke section Membership #}
                 <a href="/web/pasien/{{ pasien.id_pasien }}/membership"
-                   class="inline-flex items-center px-3 py-1 rounded-lg bg-purple-50 text-purple-700 text-xs font-medium hover:bg-purple-100 border border-purple-200">
-                    🎖️ Kelola Membership →
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-50 text-purple-700 text-xs font-medium hover:bg-purple-100 border border-purple-200">
+                    <svg width="14" height="14" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-award"></use></svg>
+                    <span>Kelola Membership</span>
                 </a>
             </div>
         </div>
@@ -115,7 +124,8 @@
         {# Alergi #}
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
             <h3 class="text-base font-semibold text-slate-800 mb-4 flex items-center gap-2">
-                <span>⚠️</span> Alergi Aktif
+                <svg width="17" height="17" aria-hidden="true" class="text-amber-600"><use href="/static/icons/sprite.svg#icon-alert-triangle"></use></svg>
+                <span>Alergi Aktif</span>
                 <span class="ml-auto text-xs font-normal text-slate-500">{{ pasien.alergi|length }}</span>
             </h3>
             {% if pasien.alergi and pasien.alergi|length > 0 %}

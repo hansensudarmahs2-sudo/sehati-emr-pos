@@ -56,6 +56,7 @@ def pasien_search_page(request: Request, db: DbSession):
         page_subtitle="Cari berdasarkan nama, no_rm, telepon, atau alamat",
         flash=request.query_params.get("ok"),
         flash_error=request.query_params.get("err"),
+        initial_keyword=(request.query_params.get("keyword") or "").strip(),
         # FO-ASSIGN-DOKTER #329: dokter list untuk dropdown +Antrian
         dokter_list=get_dokter_aktif_list(db),
     )

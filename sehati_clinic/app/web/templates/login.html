@@ -2,30 +2,94 @@
 {% block title %}Login — {{ klinik_nama }}{% endblock %}
 
 {% block content %}
-<div class="min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-md">
-        <!-- Header -->
-        <div class="text-center mb-8">
-            <h1 class="text-3xl font-bold text-slate-800">{{ klinik_nama }}</h1>
-            <p class="text-slate-500 mt-2">eMR + POS System</p>
-        </div>
+<div data-login-shell>
 
-        <!-- Login Card -->
-        <div class="bg-white rounded-2xl shadow-md p-8">
-            <h2 class="text-xl font-semibold mb-6">Masuk ke Akun Anda</h2>
-
-            {% if error %}
-            <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">
-                {{ error }}
+    {# ===== PANEL KIRI: Brand Royal Teal (tampil di layar >= 900px) ===== #}
+    <section data-login-brand>
+        <div class="flex items-center gap-3">
+            {% if klinik_mini_logo_path %}
+            <img src="/static/{{ klinik_mini_logo_path }}" alt="Logo"
+                 class="w-10 h-10 rounded-lg object-cover bg-white p-1 flex-shrink-0">
+            {% else %}
+            <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center font-bold flex-shrink-0" style="color:#0D5C63;">
+                {{ (klinik_nama or "K")[0]|upper }}
             </div>
             {% endif %}
+            <div>
+                <div class="font-semibold text-base leading-tight">{{ klinik_nama }}</div>
+                <div class="text-xs" style="color:rgba(255,255,255,.72);">eMR &amp; POS System</div>
+            </div>
+        </div>
 
-            <form method="POST" action="/web/login">
+        <div class="max-w-md">
+            {% if klinik_logo_path %}
+            <div class="mb-6 inline-flex items-center justify-center bg-white rounded-2xl p-4" style="box-shadow:0 12px 32px rgba(0,0,0,.18);">
+                <img src="/static/{{ klinik_logo_path }}" alt="{{ klinik_nama }}" style="max-height:72px;width:auto;object-fit:contain;">
+            </div>
+            {% endif %}
+            <div style="width:48px;height:3px;background:#D4AF37;border-radius:999px;margin-bottom:18px;"></div>
+            <h1 class="text-3xl font-bold leading-tight mb-3">
+                Rekam Medis &amp; Kasir Klinik Terpadu
+            </h1>
+            <p class="text-sm mb-8" style="line-height:1.6;color:rgba(221,238,239,.88);">
+                Alur antrian pasien, catatan SOAP dokter, tindakan, kasir POS, dan stok apotek dalam satu sistem lokal yang cepat dan aman.
+            </p>
+            <div class="space-y-3 text-sm" style="color:rgba(255,255,255,.9);">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,.12);">
+                        <svg width="16" height="16" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-stethoscope"></use></svg>
+                    </span>
+                    <span>Catatan medis SOAP &amp; riwayat kunjungan terstruktur</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,.12);">
+                        <svg width="16" height="16" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-wallet"></use></svg>
+                    </span>
+                    <span>Kasir POS, hak tindakan, &amp; stok FEFO real-time</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,.12);">
+                        <svg width="16" height="16" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-shield-check"></use></svg>
+                    </span>
+                    <span>Akses berbasis peran dengan pencatatan audit otomatis</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-xs" style="color:rgba(255,255,255,.58);">
+            © 2026 {{ klinik_nama }} · Internal clinical use only
+        </div>
+    </section>
+
+    {# ===== PANEL KANAN: Form Login ===== #}
+    <section data-login-panel>
+        <div class="w-full max-w-md">
+            {# Header ringkas untuk layar kecil / mobile (< 900px) #}
+            <div class="text-center mb-6" data-login-mobile-brand>
+                {% if klinik_mini_logo_path %}
+                <img src="/static/{{ klinik_mini_logo_path }}" alt="Logo"
+                     class="w-12 h-12 rounded-xl object-cover mx-auto mb-3 border border-slate-200 bg-white p-1">
+                {% endif %}
+                <h1 class="text-2xl font-bold text-slate-800">{{ klinik_nama }}</h1>
+                <p class="text-slate-500 text-sm mt-1">eMR + POS System</p>
+            </div>
+
+            <div data-login-card class="p-8">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">Masuk ke Akun Anda</h2>
+                    <p class="text-sm text-slate-500 mt-1">Gunakan akun staf yang terdaftar di klinik.</p>
+                </div>
+
+                {% if error %}
+                <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-5 text-sm">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+                <form method="POST" action="/web/login">
                     {{ csrf_input(request) }}
-                <div>
-                    <!-- Username -->
                     <div class="mb-4">
-                        <label for="username" class="block text-sm font-medium text-slate-700 mb-1">
+                        <label for="username" class="block text-sm font-medium text-slate-700 mb-1.5">
                             Username
                         </label>
                         <input
@@ -34,46 +98,67 @@
                             name="username"
                             required
                             autofocus
+                            autocomplete="username"
                             value="{{ username or '' }}"
-                            class="w-full px-4 py-2 border border-slate-300 rounded-lg
-                                   focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
-                                   transition"
+                            class="w-full px-4 py-2.5 border border-slate-300 rounded-lg transition text-sm"
                             placeholder="mis. dokter_andi"
                         >
                     </div>
 
-                    <!-- Password -->
                     <div class="mb-6">
-                        <label for="password" class="block text-sm font-medium text-slate-700 mb-1">
+                        <label for="password" class="block text-sm font-medium text-slate-700 mb-1.5">
                             Password
                         </label>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            required
-                            class="w-full px-4 py-2 border border-slate-300 rounded-lg
-                                   focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
-                                   transition"
-                            placeholder="••••••••"
-                        >
+                        <div class="relative">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                required
+                                autocomplete="current-password"
+                                class="w-full px-4 py-2.5 border border-slate-300 rounded-lg transition text-sm"
+                                style="padding-right:42px;"
+                                placeholder="••••••••"
+                            >
+                            <button type="button" id="login-pw-toggle" data-pw-toggle
+                                    aria-label="Tampilkan atau sembunyikan password"
+                                    title="Tampilkan / sembunyikan password">
+                                <svg id="login-pw-eye" width="18" height="18" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-eye"></use></svg>
+                                <svg id="login-pw-eye-off" width="18" height="18" aria-hidden="true" style="display:none;"><use href="/static/icons/sprite.svg#icon-eye-off"></use></svg>
+                            </button>
+                        </div>
                     </div>
 
-                    <!-- Submit -->
                     <button
                         type="submit"
-                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5
-                               rounded-lg transition shadow-sm hover:shadow"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition shadow-sm text-sm"
                     >
                         Masuk
                     </button>
-                </div>
-            </form>
-        </div>
+                </form>
+            </div>
 
-        <p class="text-center text-slate-400 text-xs mt-6">
-            © 2026 {{ klinik_nama }} · Internal use only
-        </p>
-    </div>
+            <p class="text-center text-slate-400 text-xs mt-6">
+                © 2026 {{ klinik_nama }} · Jaringan internal klinik
+            </p>
+        </div>
+    </section>
+
 </div>
+
+<script>
+(function(){
+    var btn = document.getElementById("login-pw-toggle");
+    var pw = document.getElementById("password");
+    var eye = document.getElementById("login-pw-eye");
+    var eyeOff = document.getElementById("login-pw-eye-off");
+    if (!btn || !pw) return;
+    btn.addEventListener("click", function(){
+        var showing = pw.type === "text";
+        pw.type = showing ? "password" : "text";
+        if (eye) eye.style.display = showing ? "block" : "none";
+        if (eyeOff) eyeOff.style.display = showing ? "none" : "block";
+    });
+})();
+</script>
 {% endblock %}

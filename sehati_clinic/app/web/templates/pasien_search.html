@@ -16,6 +16,7 @@
         <label for="keyword" class="block text-sm font-medium text-slate-700 mb-2">Kata kunci (nama, No. RM Sehati, No. RM Omnicare, telepon, atau alamat)</label>
         <div class="flex gap-2">
             <input type="text" id="keyword" name="keyword" autocomplete="off" autofocus
+                value="{{ initial_keyword or '' }}"
                 placeholder="mis. Andi, JJ-261005-001, JJ-8123, 0812..., Jl. Test"
                 hx-get="/web/pasien/cari" hx-trigger="keyup changed delay:300ms, search"
                 hx-target="#result-area" hx-indicator="#search-spinner"
@@ -27,7 +28,7 @@
 
     {# Tanpa kata kunci: 10 pasien terbaru + nomor Omnicare tertinggi (dr. Hansen
        2026-10-07). Dimuat lewat partial yang SAMA dengan hasil cari — satu tampilan. #}
-    <div id="result-area" hx-get="/web/pasien/cari" hx-trigger="load">
+    <div id="result-area" hx-get="/web/pasien/cari{% if initial_keyword %}?keyword={{ initial_keyword | urlencode }}{% endif %}" hx-trigger="load">
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-12 text-center">
             <p class="text-slate-500">Memuat pasien terbaru...</p>
         </div>
