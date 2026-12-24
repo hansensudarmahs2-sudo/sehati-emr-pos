@@ -1,5 +1,15 @@
 # TODO / PLAN — Sehati eMR-POS (living backlog)
 
+## 0. Backlog Keamanan Ditunda (Audit 2026-12-24 — 528 pasien asli)
+- [ ] **S5 — Kebijakan Password ≥ 12 karakter** (ditunda sementara atas keputusan dr. Hansen 2026-12-24): naikkan `min_length` dari 8 (buat staf) & 6 (reset password) di `app/schemas/staf.py` + `app/web/routes/staf.py` + `app/web/routes/profil.py` menjadi ≥ 12 karakter + tolak password umum.
+- [ ] **SSH Mini PC `PasswordAuthentication no`** (ditunda sementara atas keputusan dr. Hansen 2026-12-24): matikan login SSH berbasis password di `/etc/ssh/sshd_config` (pakai SSH key saja).
+- [ ] **S6 — 2FA TOTP Owner/Superadmin** (ditunda sementara).
+- [ ] **S2 tindak lanjut — Upgrade paket rentan dari `pip-audit`** (9 CVE di 5 paket: ganti `python-jose` → `PyJWT` yang sekaligus membuang `ecdsa` & `pyasn1`; upgrade `dnspython` & `opentelemetry-api`).
+- [ ] **S1 (Bagian 2) — Hapus `'unsafe-inline'` CSP** (refactor 89 inline handler JS + 275 `style` bertahap per modul).
+- [ ] **S4 — Enkripsi at-rest disk Mini PC (LUKS / volume terenkripsi)** untuk melindungi data bila fisik NUC 14 dicuri.
+
+---
+
 **Update:** 2026-07-02 (komisi Fase 1 done + backlog +Antrian) · Sumber: AUDIT + roadmap + handoff + diskusi dr. Hansen.
 **Sifat:** Rencana, BELUM dieksekusi. Centang/urut saat dikerjakan. Gantikan keharusan baca roadmap panjang.
 

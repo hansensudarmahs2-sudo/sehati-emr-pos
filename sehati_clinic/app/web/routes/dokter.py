@@ -702,8 +702,14 @@ async def dokter_soap_form_submit(id_kunjungan: int, request: Request, db: DbSes
     user = get_user_from_cookie(request, db)
     if user is None:
         return RedirectResponse(url="/web/login", status_code=status.HTTP_303_SEE_OTHER)
-    if not require_dokter_antrian_role(user):
-        return HTMLResponse("<div style='padding:2rem'>403</div>", status_code=403)
+    # Gelombang 2 keamanan (keputusan dr. Hansen 2026-12-24):
+    # Admin boleh melihat antrian dokter, tapi TIDAK boleh menulis/submit SOAP baru.
+    # Hanya Dokter, Owner, Superadmin (disamakan dengan API /api/v1/dokter/input-medis).
+    if not bisa_menyetujui_draf(user):
+        return HTMLResponse(
+            "<div style='padding:2rem'>403 — Hanya Dokter, Owner, atau Superadmin yang boleh menyimpan SOAP.</div>",
+            status_code=403,
+        )
 
     form_data = await request.form()
     anamnesa = (form_data.get("anamnesa") or "").strip()

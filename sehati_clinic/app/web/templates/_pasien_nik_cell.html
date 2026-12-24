@@ -1,0 +1,37 @@
+{# Partial HTMX: tampilan NIK ter-mask dengan tombol mata untuk unmask (tercatat di audit_log).
+   Konteks yang diharapkan:
+     - nik_pasien_id : int
+     - nik_raw       : str | None (hanya dirender penuh bila nik_unmasked=True)
+     - nik_masked    : str | None
+     - nik_unmasked  : bool (default False)
+#}
+<span data-nik-cell class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-800">
+  {% if nik_masked %}
+    {% if nik_unmasked %}
+      <span>{{ nik_raw }}</span>
+      <button type="button"
+              hx-get="/web/pasien/{{ nik_pasien_id }}/nik/mask"
+              hx-target="closest [data-nik-cell]"
+              hx-swap="outerHTML"
+              title="Sembunyikan NIK"
+              class="text-xs text-slate-500 hover:text-slate-700 cursor-pointer bg-transparent border-0 p-0">
+        🙈 Sembunyikan
+      </button>
+    {% else %}
+      <span>{{ nik_masked }}</span>
+      <form hx-post="/web/pasien/{{ nik_pasien_id }}/nik/unmask"
+            hx-target="closest [data-nik-cell]"
+            hx-swap="outerHTML"
+            class="inline-flex items-center p-0">
+        {{ csrf_input(request) }}
+        <button type="submit"
+                title="Tampilkan NIK lengkap (tercatat di audit log)"
+                class="text-xs text-slate-500 hover:text-blue-600 cursor-pointer bg-transparent border-0 p-0">
+          👁
+        </button>
+      </form>
+    {% endif %}
+  {% else %}
+    <span>—</span>
+  {% endif %}
+</span>

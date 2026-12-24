@@ -30,8 +30,9 @@ from app.db.models import *  # noqa: F401, F403, E402
 # ----- Alembic Config object -----
 config = context.config
 
-# Set sqlalchemy.url dinamis dari settings (override yang di alembic.ini)
-config.set_main_option("sqlalchemy.url", settings.database_url)
+# Set sqlalchemy.url dinamis dari settings (override yang di alembic.ini).
+# S3: pakai migrate_database_url (fallback ke database_url bila DB_MIGRATE_USER kosong).
+config.set_main_option("sqlalchemy.url", settings.migrate_database_url)
 
 # Interpret config file for Python logging
 if config.config_file_name is not None:

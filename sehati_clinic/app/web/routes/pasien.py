@@ -1522,3 +1522,69 @@ async def pasien_penyakit_kronis_set(id_pasien: int, request: Request, db: DbSes
     except Exception as e:
         return RedirectResponse(url=f"{nxt}?err=Gagal:%20{e!s}", status_code=status.HTTP_303_SEE_OTHER)
     return RedirectResponse(url=f"{nxt}?ok=Penyakit%20kronis%20disimpan", status_code=status.HTTP_303_SEE_OTHER)
+
+
+# =============================================================================
+# NIK Mask / Unmask (tombol mata) — setiap unmask tercatat di audit_log
+# =============================================================================
+@router.post("/pasien/{id_pasien}/nik/unmask", response_class=HTMLResponse)
+def pasien_nik_unmask(id_pasien: int, request: Request, db: DbSession):
+    user = get_user_from_cookie(request, db)
+    if user is None:
+        return HTMLResponse("401", status_code=status.HTTP_401_UNAUTHORIZED)
+    from app.core.nik import mask_nik
+    from app.db.models import Pasien
+    from app.services.audit_service import AuditService
+
+    pasien = db.get(Pasien, id_pasien)
+    if pasien is None:
+        return HTMLResponse("404", status_code=status.HTTP_404_NOT_FOUND)
+
+    AuditService(db).log(
+        aksi="UNMASK_NIK",
+        id_staf=user.id_staf,
+        tabel_target="pasien",
+        id_target=id_pasien,
+        keterangan=f"Tampilkan NIK lengkap pasien #{id_pasien} ({pasien.no_rm})",
+        request=request,
+    )
+    db.commit()
+
+    resp = templates.TemplateResponse(
+        request,
+        "_pasien_nik_cell.html",
+        {
+            "nik_pasien_id": id_pasien,
+            "nik_raw": pasien.nomor_ktp,
+            "nik_masked": mask_nik(pasien.nomor_ktp),
+            "nik_unmasked": True,
+        },
+    )
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@router.get("/pasien/{id_pasien}/nik/mask", response_class=HTMLResponse)
+def pasien_nik_mask(id_pasien: int, request: Request, db: DbSession):
+    user = get_user_from_cookie(request, db)
+    if user is None:
+        return HTMLResponse("401", status_code=status.HTTP_401_UNAUTHORIZED)
+    from app.core.nik import mask_nik
+    from app.db.models import Pasien
+
+    pasien = db.get(Pasien, id_pasien)
+    if pasien is None:
+        return HTMLResponse("404", status_code=status.HTTP_404_NOT_FOUND)
+
+    resp = templates.TemplateResponse(
+        request,
+        "_pasien_nik_cell.html",
+        {
+            "nik_pasien_id": id_pasien,
+            "nik_raw": pasien.nomor_ktp,
+            "nik_masked": mask_nik(pasien.nomor_ktp),
+            "nik_unmasked": False,
+        },
+    )
+    resp.headers["Cache-Control"] = "no-store"
+    return resp

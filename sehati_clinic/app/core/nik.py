@@ -78,3 +78,18 @@ def normalisasi_nik(raw) -> Optional[str]:
     if s.lower() in _PENANDA_KOSONG:
         return None
     return s
+
+
+def mask_nik(raw) -> Optional[str]:
+    """Masking NIK untuk tampilan layar & audit_log (contoh: '3578***********12').
+
+    Menjaga format konsisten dengan pasien_detail.html (3 digit awal + '*' + 2 digit akhir).
+    """
+    if raw is None:
+        return None
+    s = str(raw).strip()
+    if not s:
+        return None
+    if len(s) <= 5:
+        return "*" * len(s)
+    return f"{s[:3]}{'*' * (len(s) - 5)}{s[-2:]}"

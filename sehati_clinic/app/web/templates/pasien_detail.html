@@ -84,13 +84,12 @@
             </div>
             <div>
                 <div class="text-xs text-slate-500 uppercase mb-1">No. KTP</div>
-                <div class="text-sm font-mono text-xs text-slate-800">
-                    {% if pasien.nomor_ktp and pasien.nomor_ktp|length > 5 %}
-                        {{ pasien.nomor_ktp[:3] }}{{ "*" * (pasien.nomor_ktp|length - 5) }}{{ pasien.nomor_ktp[-2:] }}
-                        <span class="text-[10px] text-slate-400 ml-1">(masked)</span>
-                    {% else %}
-                        {{ pasien.nomor_ktp or "-" }}
-                    {% endif %}
+                <div>
+                    {% set nik_pasien_id = pasien.id_pasien %}
+                    {% set nik_raw = pasien.nomor_ktp %}
+                    {% set nik_masked = (pasien.nomor_ktp[:3] ~ ("*" * (pasien.nomor_ktp|length - 5)) ~ pasien.nomor_ktp[-2:]) if (pasien.nomor_ktp and pasien.nomor_ktp|length > 5) else (("*" * pasien.nomor_ktp|length) if pasien.nomor_ktp else none) %}
+                    {% set nik_unmasked = false %}
+                    {% include "_pasien_nik_cell.html" %}
                 </div>
             </div>
             <div class="md:col-span-2">

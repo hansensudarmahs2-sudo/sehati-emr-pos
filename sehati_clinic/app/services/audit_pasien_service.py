@@ -23,7 +23,7 @@ from fastapi import HTTPException, Request, status
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
-from app.core.nik import normalisasi_nik
+from app.core.nik import mask_nik, normalisasi_nik
 from app.db.models import Pasien, PasienDuplikatDismiss
 from app.services.audit_service import AuditService
 
@@ -423,7 +423,7 @@ class AuditPasienService:
         self.audit.log(
             aksi="PASIEN_NONAKTIF", id_staf=actor_id_staf, tabel_target="pasien",
             id_target=id_pasien,
-            data_lama={"is_active": True, "nomor_ktp": nik_dilepas},
+            data_lama={"is_active": True, "nomor_ktp": mask_nik(nik_dilepas)},
             data_baru={
                 "is_active": False, "alasan": p.nonaktif_alasan,
                 "digabung_ke_id_pasien": digabung_ke,
@@ -801,7 +801,7 @@ class AuditPasienService:
                 id_target=id_duplikat,
                 data_lama={
                     "id_pasien": id_duplikat, "no_rm": dup.no_rm,
-                    "is_active": True, "nomor_ktp": nik_dilepas,
+                    "is_active": True, "nomor_ktp": mask_nik(nik_dilepas),
                     "baris_sebelum": sebelum,
                 },
                 data_baru={

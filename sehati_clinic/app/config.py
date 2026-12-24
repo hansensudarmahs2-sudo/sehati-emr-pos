@@ -34,12 +34,27 @@ class Settings(BaseSettings):
     db_user: str = Field(default="klinik_dev")
     db_password: str = Field(default="")
     db_name: str = Field(default="db_sehati")
+    # S3 (least-privilege DB): user terpisah khusus migrasi Alembic (DDL).
+    # Kosong = fallback ke db_user/db_password (dev & test lokal).
+    db_migrate_user: str = Field(default="")
+    db_migrate_password: str = Field(default="")
 
     @property
     def database_url(self) -> str:
         """SQLAlchemy connection URL untuk MySQL via PyMySQL."""
         return (
             f"mysql+pymysql://{self.db_user}:{self.db_password}"
+            f"@{self.db_host}:{self.db_port}/{self.db_name}"
+            f"?charset=utf8mb4"
+        )
+
+    @property
+    def migrate_database_url(self) -> str:
+        """Connection URL khusus migrasi Alembic (DDL). Fallback ke database_url bila unset."""
+        user = self.db_migrate_user or self.db_user
+        pw = self.db_migrate_password if self.db_migrate_user else self.db_password
+        return (
+            f"mysql+pymysql://{user}:{pw}"
             f"@{self.db_host}:{self.db_port}/{self.db_name}"
             f"?charset=utf8mb4"
         )

@@ -118,7 +118,13 @@
             🔗 Gabungkan ini → {{ lawan.no_rm }}
           </a>
           <dl class="mt-2 text-xs text-slate-600 space-y-0.5">
-            <div class="flex gap-2"><dt class="w-20 text-slate-400">NIK</dt><dd class="font-mono">{{ p.nomor_ktp or "—" }}</dd></div>
+            <div class="flex gap-2"><dt class="w-20 text-slate-400">NIK</dt><dd>
+              {% set nik_pasien_id = p.id_pasien %}
+              {% set nik_raw = p.nomor_ktp %}
+              {% set nik_masked = (p.nomor_ktp[:3] ~ ("*" * (p.nomor_ktp|length - 5)) ~ p.nomor_ktp[-2:]) if (p.nomor_ktp and p.nomor_ktp|length > 5) else (("*" * p.nomor_ktp|length) if p.nomor_ktp else none) %}
+              {% set nik_unmasked = false %}
+              {% include "_pasien_nik_cell.html" %}
+            </dd></div>
             <div class="flex gap-2"><dt class="w-20 text-slate-400">Tgl lahir</dt><dd>{{ p.tgl_lahir or "—" }}</dd></div>
             <div class="flex gap-2"><dt class="w-20 text-slate-400">Kelamin</dt><dd>{{ p.jenis_kelamin.value if p.jenis_kelamin else "—" }}</dd></div>
             <div class="flex gap-2"><dt class="w-20 text-slate-400">Telepon</dt><dd class="font-mono">{{ p.nomor_telepon or "—" }}</dd></div>
