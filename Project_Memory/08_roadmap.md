@@ -1648,15 +1648,15 @@ Deploy LAN lokal (Phase internal), HTTP, self-host aset wajib. Future multi-caba
 - Script: `deployment/build_tailwind.sh` (build-only, robust, self-verify).
 
 ### 📋 Migrasi Workspace ke Drive E (panduan siap)
-- `MIGRATION_TO_DRIVE_E.md` — step-by-step C:\Documents → E:\Claude\Projects\sehati-emr-pos.
+- `MIGRATION_TO_DRIVE_E.md` — step-by-step C:\Documents → D:\Ex-Drive-E\Claude\Projects\sehati-emr-pos.
 - Kunci: DB tidak ikut pindah, venv recreate (jangan copy), copy via robocopy (Windows, bukan WSL cp), test null-byte di E: sebagai penentu.
-- Caveat: E: tetap drive Windows (/mnt/e drvfs). Kemungkinan besar fix masalah (akar = OneDrive/Documents), tapi kalau B-013 masih muncul di E:, plan B = WSL-native.
+- Caveat: E: tetap drive Windows (/mnt/d/Ex-Drive-E drvfs). Kemungkinan besar fix masalah (akar = OneDrive/Documents), tapi kalau B-013 masih muncul di E:, plan B = WSL-native.
 
 ---
 
 ## 26 Juni 2026 (malam) — Migrasi Workspace SELESAI ✅
 
-- **Workspace pindah** `C:\...\WebApp for eMR and POS` → **`E:\Claude\Projects\sehati-emr-pos`**.
+- **Workspace pindah** `C:\...\WebApp for eMR and POS` → **`D:\Ex-Drive-E\Claude\Projects\sehati-emr-pos`**.
 - Verified: app jalan normal dari E:, tes null-byte = 0 (B-013 HILANG), Cowork akses penuh.
 - Folder lama di-rename `_OLD_WebApp for eMR and POS` (decommission, hapus nanti).
 - **Dokumentasi path di-update** ke E: (12 referensi di _handoff, _session_workflow, 12_smoke_test_guide, mockup_demo/README, backups/README). MIGRATION_TO_DRIVE_E.md & backup_log.txt sengaja dibiarkan (catatan historis).

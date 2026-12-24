@@ -11,9 +11,9 @@ Bahasa Indonesia casual. Tujuan modul: **meringankan Sehati** (offload AI/kalkul
 BUKAN membebani.
 
 ## DUA PROYEK (ke-mount di Cowork)
-- **Sehati** (master): `E:\Claude\Projects\sehati-emr-pos\sehati_clinic`
+- **Sehati** (master): `D:\Ex-Drive-E\Claude\Projects\sehati-emr-pos\sehati_clinic`
   FastAPI + SQLAlchemy 2.0 + MySQL + Jinja2 + HTMX.
-- **AI Antropometri** (modul): `E:\Apps\body_composition_report_tool`
+- **AI Antropometri** (modul): `D:\Ex-Drive-E\Apps\body_composition_report_tool`
   - FastAPI web app (port 8051) — web layer, kalkulasi lokal, OpenAI Structured Outputs,
     doctor review (state machine), PDF export — **SEMUA SELESAI**.
   - Privacy-conscious: **identitas pasien TIDAK dikirim ke AI** (hanya metrik anonim).

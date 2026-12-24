@@ -4653,7 +4653,7 @@ Belum ngoding — nunggu jawaban Open Q §8 (khususnya: metrik mana ke SOAP, tab
 > modul; AI hanya interpretasi+personalisasi (~1k token) -> cepat/aman/konsisten/murah + minim jebakan guardrail.
 > dr.Hansen punya PROJECT RESEP keluarga -> kandidat pustaka meal-template Indonesia. Menunggu lokasi+format resep.
 
-> AN-AI-4 DESIGN (2026-07-05): integrasi culinary_lab (E:\Claude Skills\culinary_lab) sbg meal-template.
+> AN-AI-4 DESIGN (2026-07-05): integrasi culinary_lab (D:\Ex-Drive-E\Claude Skills\culinary_lab) sbg meal-template.
 > Keputusan dr.Hansen: (1) SUBSET TERKURASI ke dalam modul (mandiri, bukan baca live), (2) FILTER HALAL
 > (buang protein:babi), (3) MVP TAG-BASED (energy.py=jangkar makro, resep=contoh menu bertag; blm makro/porsi).
 > Temuan: 05_Family_Nutrition_Profile pakai Mifflin-St Jeor identik dgn energy.py. Doc: body_composition_report_tool/

@@ -13,7 +13,7 @@ Sekali per jendela terminal:
 
 ```bash
 wsl
-cd /mnt/e/Claude/Projects/sehati-emr-pos/sehati_clinic
+cd /mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos/sehati_clinic
 source .venv/bin/activate
 ```
 
@@ -27,11 +27,11 @@ python3 -m scripts.jejak_uji_ui              # 2. SESUDAHNYA — laporan + [OK]/
 Atau langsung dari PowerShell tanpa masuk WSL (satu baris):
 
 ```bash
-wsl -e bash -lc "cd /mnt/e/Claude/Projects/sehati-emr-pos/sehati_clinic && source .venv/bin/activate && python3 -m scripts.jejak_uji_ui"
+wsl -e bash -lc "cd /mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos/sehati_clinic && source .venv/bin/activate && python3 -m scripts.jejak_uji_ui"
 ```
 
 Laporan tersimpan di `sehati_clinic/uji_ui_log/jejak_<waktu>.md` (diabaikan git), bisa
-dibuka dari Windows di `E:\Claude\Projects\sehati-emr-pos\sehati_clinic\uji_ui_log\`.
+dibuka dari Windows di `D:\Ex-Drive-E\Claude\Projects\sehati-emr-pos\sehati_clinic\uji_ui_log\`.
 Isi kolom **Hasil** di tabel bawah dengan ✅ / ❌ + catatan singkat, lalu commit dokumen ini.
 Kolom **Jejak §** menunjuk bagian laporan yang membuktikan butir itu.
 

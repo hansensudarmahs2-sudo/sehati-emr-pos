@@ -16,7 +16,7 @@ Absensi, keamanan produksi (TLS/2FA).
 ---
 
 ## 2. Antropometri = MODUL EKSTENSI Sehati (bukan bagian internal)
-Modul "Body Composition & Skinfold AI Report" (folder `E:\Apps\body_composition_report_tool`) adalah
+Modul "Body Composition & Skinfold AI Report" (folder `D:\Ex-Drive-E\Apps\body_composition_report_tool`) adalah
 aplikasi TERPISAH: proses sendiri, port sendiri (uvicorn :8051), storage sendiri (file JSON di `data/`),
 venv sendiri. Ia BUKAN bagian dari codebase Sehati dan TIDAK berbagi database MySQL Sehati.
 

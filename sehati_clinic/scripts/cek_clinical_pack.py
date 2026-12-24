@@ -102,8 +102,8 @@ def bagian_a():
 def bagian_b():
     print("\nB. Folder drop\n")
     for d, harus_tolak in (
-        ("/mnt/e/SehatiExport/clinical_pack", False),
-        ("/mnt/e/Claude/Projects/sehati-emr-pos/exports/clinical", True),
+        ("/mnt/d/Ex-Drive-E/SehatiExport/clinical_pack", False),
+        ("/mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos/exports/clinical", True),
         ("/home/x/OneDrive/klinik", True),
         ("/home/x/Dropbox/klinik", True),
     ):

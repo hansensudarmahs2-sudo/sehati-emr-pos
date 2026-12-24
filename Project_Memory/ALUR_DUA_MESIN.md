@@ -12,7 +12,7 @@ bagaimana keduanya tetap sinkron tanpa saling menimpa.*
 
 | Mesin | Boleh | TIDAK boleh |
 |---|---|---|
-| **Desktop** (`/mnt/e/Claude/Projects/sehati-emr-pos`) | Segalanya. Sumber kebenaran. **Satu-satunya yang deploy ke mini PC.** | — |
+| **Desktop** (`/mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos`) | Segalanya. Sumber kebenaran. **Satu-satunya yang deploy ke mini PC.** | — |
 | **Laptop** (`~/JoDerma/sehati-emr-pos`) | Tulis kode · smoke test UI lokal · baca/diskusi | **Deploy ke mini PC.** Jangan pernah jalankan `push-ke-minipc.sh` dari sini |
 | **Mini PC** (`/srv/sehati`) | Produksi. Hanya menerima rsync dari desktop | Jangan pernah dipakai mengedit kode |
 

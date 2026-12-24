@@ -13,8 +13,8 @@ bangun modul/keputusan arsitektural besar.
 
 PROJECT
 - Stack: FastAPI + SQLAlchemy 2.0 + Pydantic 2 + MySQL (pymysql) + Jinja2 + HTMX + Alembic
-- Kode:   E:\Claude\Projects\sehati-emr-pos\sehati_clinic
-- Memory: E:\Claude\Projects\sehati-emr-pos\Project_Memory
+- Kode:   D:\Ex-Drive-E\Claude\Projects\sehati-emr-pos\sehati_clinic
+- Memory: D:\Ex-Drive-E\Claude\Projects\sehati-emr-pos\Project_Memory
 - Nama klinik contoh di data test: "Acnova".
 
 CARA RUN (verifikasi dulu di awal sesi)
@@ -94,7 +94,7 @@ mau lanjut item mana. Jangan mulai modul besar tanpa approval.
 ═══════════════════════════════════════════════════════════
 UPDATE 2026-07-05 — KONEKTOR ANTROPOMETRI + AI (sesi panjang)
 ═══════════════════════════════════════════════════════════
-App modul: E:\Apps\body_composition_report_tool (FastAPI, run: run_web.bat -> http://127.0.0.1:8051/,
+App modul: D:\Ex-Drive-E\Apps\body_composition_report_tool (FastAPI, run: run_web.bat -> http://127.0.0.1:8051/,
 form /assess). Kontrak: Project_Memory/CONTRACT_SEHATI_ANTROPOMETRI_v1.md. Aturan medis:
 body_composition_report_tool/docs/ANTROPO_DETERMINISTIC_RULES.md.
 
@@ -124,7 +124,7 @@ CATATAN OPERASIONAL (mesin dr.Hansen):
 
 BERIKUTNYA — AN-AI-4 (DESAIN SUDAH ADA: docs/ANTROPO_AI4_TEMPLATE_DESIGN.md):
 Ciutkan AI ke interpretasi+personalisasi; skema kalori/olahraga/makan DETERMINISTIK. Meal-template dari
-culinary_lab (E:\Claude Skills\culinary_lab, 99 resep, 93 halal non-babi) — SUBSET TERKURASI ke modul, filter
+culinary_lab (D:\Ex-Drive-E\Claude Skills\culinary_lab, 99 resep, 93 halal non-babi) — SUBSET TERKURASI ke modul, filter
 halal, MVP tag-based (energy.py=jangkar makro). Fase 4a kurasi -> 4b komposer+template olahraga -> 4c schema/
 prompt ringkas -> 4d renderer+test. Tujuan: token turun ~4.5k->~1k, cepat, aman, konsisten, minim guardrail.
 Belum mulai kode 4a.
@@ -151,7 +151,7 @@ Aksi dr.Hansen: restart run_web.bat, uji pasien BMI normal -> kartu "Pertahankan
 Olahraga per-tujuan: exercise_engine.py (fat_burn/muscle/joint_friendly + selector) + wire payload[exercise_plan]
 + kartu deterministik renderer hal.3 + prompt_v2 komponen D. Verifikasi 6+6 check. SISA AN-AI-5: hanya 5e (meal
 template culinary_lab: subset halal terkurasi non-babi, MVP tag-based, komposer isi slot sarapan/siang/snack/malam
-by kategori+kondisi[rendah garam utk HT], angka makro dari plan_engine/energy). culinary_lab=E:\Claude Skills\
+by kategori+kondisi[rendah garam utk HT], angka makro dari plan_engine/energy). culinary_lab=D:\Ex-Drive-E\Claude Skills\
 culinary_lab (99 resep, 93 halal). Doc: docs/SMART_TARGET_ENGINE_DESIGN.md + ANTROPO_AI4_TEMPLATE_DESIGN.md.
 
 --- UPDATE 2026-07-05 (AN-AI-5e SELESAI = SELURUH AN-AI-5 TUNTAS) ---
@@ -198,7 +198,7 @@ ASYNC-M3 (pull GET /status,/reports + /regenerate), AN-L2 Sehati (papan laporan 
 ═══════════════════════════════════════════════════════════
 RINGKASAN STATE AKHIR SESI — 2026-07-05 (untuk fresh agent)
 ═══════════════════════════════════════════════════════════
-KONTEKS: Sesi panjang fokus MODUL ANTROPOMETRI (E:\Apps\body_composition_report_tool) + integrasinya ke Sehati.
+KONTEKS: Sesi panjang fokus MODUL ANTROPOMETRI (D:\Ex-Drive-E\Apps\body_composition_report_tool) + integrasinya ke Sehati.
 Sehati sendiri TIDAK diubah struktural sesi ini (aman, stabil).
 
 SUDAH SELESAI & TERUJI (modul antropo):

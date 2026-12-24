@@ -1,3 +1,5 @@
+> **Catatan (2026-12-24):** Dokumen ini arsip historis migrasi C:\ → E:\. Seluruh folder Drive `E:` kini sudah dipindahkan ke `D:\Ex-Drive-E\` (di WSL: `/mnt/d/Ex-Drive-E/`).
+
 # Panduan Migrasi Workspace: C:\ (Documents) → E:\Claude\Projects
 
 **Tujuan:** pindahkan proyek keluar dari Documents/OneDrive (sumber masalah null-byte/B-013) ke drive E.

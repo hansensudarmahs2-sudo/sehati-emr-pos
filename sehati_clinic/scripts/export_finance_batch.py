@@ -10,7 +10,7 @@ USAGE (WSL, venv aktif, dari sehati_clinic/):
     python3 scripts/export_finance_batch.py --from 2026-01-01 --to 2026-06-30
     python3 scripts/export_finance_batch.py --smart                 # skip bila data identik dgn batch terakhir
     python3 scripts/export_finance_batch.py --smart --force         # tetap export walau identik
-    python3 scripts/export_finance_batch.py --out /mnt/e/SehatiExport/finance_pack --keep 30
+    python3 scripts/export_finance_batch.py --out /mnt/d/Ex-Drive-E/SehatiExport/finance_pack --keep 30
 
 Mode:
 - Default (cron): SELALU tulis batch harian (baseline/heartbeat) + catat ke export_log.jsonl.

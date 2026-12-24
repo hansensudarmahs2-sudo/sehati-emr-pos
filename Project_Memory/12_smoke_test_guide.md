@@ -1,10 +1,10 @@
 # Smoke Test Swagger UI — Panduan WSL
 
-> Untuk dr. Hansen. App runtime di WSL, code source di drive E: (mount /mnt/e/).
+> Untuk dr. Hansen. App runtime di WSL, code source di drive E: (mount /mnt/d/Ex-Drive-E/).
 > **Last updated:** 27 Mei 2026 (revisi: pivot ke WSL setelah Windows native blocked)
 
 ## Arsitektur
-- Code: Windows `E:\Claude\Projects\sehati-emr-pos\sehati_clinic` (di-akses dari WSL via `/mnt/e/Claude/Projects/sehati-emr-pos/...`)
+- Code: Windows `D:\Ex-Drive-E\Claude\Projects\sehati-emr-pos\sehati_clinic` (di-akses dari WSL via `/mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos/...`)
 - App runtime: WSL Python + uvicorn
 - MySQL: WSL native, user `klinik_dev`
 - Akses Swagger: browser Windows → `http://localhost:8000/docs` (auto-forward WSL2)
@@ -49,7 +49,7 @@ Catat username staf yang akan dipakai login.
 
 ## Step 4 — Navigate ke project
 ```bash
-cd "/mnt/e/Claude/Projects/sehati-emr-pos/sehati_clinic"
+cd "/mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos/sehati_clinic"
 ```
 
 ## Step 5 — Venv & install

@@ -43,7 +43,7 @@ services:
       DB_PORT: "3306"
       # Folder drop paket klinis DI DALAM container. Dipasangkan ke folder host
       # lewat bind mount di bawah. Diset di sini, bukan di .env, supaya tidak
-      # bisa tertukar dengan nilai dev (/mnt/e/SehatiExport/...) yang tidak ada
+      # bisa tertukar dengan nilai dev (/mnt/d/Ex-Drive-E/SehatiExport/...) yang tidak ada
       # di mini PC.
       SEHATI_CLINICAL_DROP: /app/clinical_pack
     depends_on:

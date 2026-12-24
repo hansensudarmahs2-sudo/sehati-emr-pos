@@ -8,7 +8,7 @@
   `pid` (get-or-create). Tidak menyentuh data klinis apa pun.
 
 ⚠ Paket ditulis TERENKRIPSI age ke `SEHATI_CLINICAL_DROP`
-  (default /mnt/e/SehatiExport/clinical_pack). Kalau `age` atau
+  (default /mnt/d/Ex-Drive-E/SehatiExport/clinical_pack). Kalau `age` atau
   `BACKUP_RECIPIENT` tidak ada, ekspor GAGAL — tidak pernah menulis polos.
 """
 import logging

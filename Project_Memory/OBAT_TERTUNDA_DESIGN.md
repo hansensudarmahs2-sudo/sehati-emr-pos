@@ -84,6 +84,6 @@ tak ada status "DISERAH" — enum resep hanya PENDING/BATAL/DIBAYAR). Marker dib
   (hormati filosofi "stok boleh minus").
 - G6: compileall OK, semua template jinja OK, router+menu OK. **Smoke live (WSL) belum dijalankan.**
 
-SMOKE (WSL, dari /mnt/e/.../sehati_clinic): daftar→bayar obat→di apotek pilih "Tunda serah" (isi tgl)→
+SMOKE (WSL, dari /mnt/d/Ex-Drive-E/.../sehati_clinic): daftar→bayar obat→di apotek pilih "Tunda serah" (isi tgl)→
 kunjungan COMPLETED→kasir bisa Tutup Kasir→cek kartu dashboard + 🔔 badge→buka /web/obat-tertunda→"Serahkan"→
 stok terpotong & item keluar daftar. Test regresi otomatis menyusul (butuh DB).

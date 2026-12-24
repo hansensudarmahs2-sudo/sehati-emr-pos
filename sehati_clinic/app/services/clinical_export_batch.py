@@ -65,7 +65,7 @@ def envval(nama: str, default: str = "") -> str:
     return default
 
 
-DEFAULT_DROP = envval("SEHATI_CLINICAL_DROP", "/mnt/e/SehatiExport/clinical_pack")
+DEFAULT_DROP = envval("SEHATI_CLINICAL_DROP", "/mnt/d/Ex-Drive-E/SehatiExport/clinical_pack")
 
 # Nama folder yang menandakan tempat itu tersinkron ke cloud atau bagian repo.
 # Paket klinis di sana = SOAP pasien ikut naik ke cloud tanpa ada yang menyadari.

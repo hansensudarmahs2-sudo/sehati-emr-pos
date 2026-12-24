@@ -11,9 +11,9 @@ Indonesia casual. Karena Sehati adalah master, Anda berwenang **menentukan kontr
 dari sudut Sehati** dan menetapkan perbaikan yang DermAI perlu lakukan agar pas.
 
 ## DUA PROYEK (dua-duanya ke-mount di Cowork)
-- **Sehati** (master): `E:\Claude\Projects\sehati-emr-pos\sehati_clinic`
+- **Sehati** (master): `D:\Ex-Drive-E\Claude\Projects\sehati-emr-pos\sehati_clinic`
   Stack: FastAPI + SQLAlchemy 2.0 + Pydantic 2 + MySQL + Jinja2 + HTMX. App jalan port 8000.
-- **DermAI** (modul): `E:\AI_PROJECTS\derma-ai`
+- **DermAI** (modul): `D:\Ex-Drive-E\AI_PROJECTS\derma-ai`
   - `dermai_app/` = web app Part 1 (FastAPI, port 8000, auth, SQLite, HTTPS certs) — **SELESAI (stub)**.
   - `dermai_engine/` = embedding/analyzer (port 9000). `qdrant_data/` = Qdrant (6333).
   - `dermai-pipeline/` = dokumen 01-24. `schemas/`, `templates/`.

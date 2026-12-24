@@ -18,7 +18,7 @@
 
 **Status:** DRAFT selaras 2 sisi · Disusun 2026-07-04 · MENGGANTIKAN & memperluas
 `CONTRACT_SEHATI_ANTROPOMETRI_v0.1.md`. Setiap perubahan = naikkan `schema_version` + update file ini.
-**App modul:** `E:\Apps\body_composition_report_tool` (FastAPI, OpenAI cloud, render HTML+PDF, review dokter,
+**App modul:** `D:\Ex-Drive-E\Apps\body_composition_report_tool` (FastAPI, OpenAI cloud, render HTML+PDF, review dokter,
 persist di `data/patient_meta`,`data/reviews`,`data/exports`; ID gaya `ASMT-YYYYMMDD-HHMMSS`).
 
 ---

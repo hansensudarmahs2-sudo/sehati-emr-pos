@@ -20,7 +20,7 @@ from datetime import date, datetime, timezone, timedelta
 SCHEMA_VERSION = "2.0"
 WIB = timezone(timedelta(hours=7))
 LOG_NAME = "export_log.jsonl"
-DEFAULT_DROP = os.getenv("SEHATI_FINANCE_DROP", "/mnt/e/SehatiExport/finance_pack")
+DEFAULT_DROP = os.getenv("SEHATI_FINANCE_DROP", "/mnt/d/Ex-Drive-E/SehatiExport/finance_pack")
 
 # Dataset non-finansial yang volatil (audit login/logout, catatan SOAP): tetap ikut
 # di ZIP, tapi TIDAK dihitung ke fingerprint "sama persis" / diff — agar sekadar login

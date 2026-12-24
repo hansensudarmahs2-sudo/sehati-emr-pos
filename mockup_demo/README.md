@@ -7,7 +7,7 @@ Demo mockup standalone untuk presentasi ke partner bisnis. **Tidak terhubung ke 
 Untuk test demo sebelum di-package jadi EXE:
 
 ```bash
-cd "/mnt/e/Claude/Projects/sehati-emr-pos/mockup_demo"
+cd "/mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos/mockup_demo"
 source ../sehati_clinic/.venv/bin/activate
 python __main__.py
 ```
@@ -34,7 +34,7 @@ Browser otomatis terbuka ke `http://localhost:8765`. Tutup console untuk stop.
 
 ```bash
 # Di Windows PowerShell atau Command Prompt
-cd "E:\Claude\Projects\sehati-emr-pos\mockup_demo"
+cd "D:\Ex-Drive-E\Claude\Projects\sehati-emr-pos\mockup_demo"
 
 # Install dependencies (kalau belum)
 pip install fastapi uvicorn jinja2 pyinstaller

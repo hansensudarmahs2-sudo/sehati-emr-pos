@@ -1,7 +1,7 @@
 # Deploy Sehati eMR-POS ke mini PC klinik — Rencana Desain
 
 Status: **RENCANA (belum dieksekusi)**. Disusun 16 Sep 2026 setelah mempelajari
-stack Photodex (`E:\Claude\Projects\Clinic-photo`) yang sudah jalan di mesin yang
+stack Photodex (`D:\Ex-Drive-E\Claude\Projects\Clinic-photo`) yang sudah jalan di mesin yang
 sama. Prinsip utama: **aditif & reversibel** — Photodex tidak boleh tersentuh.
 
 ## 0. Mesin target

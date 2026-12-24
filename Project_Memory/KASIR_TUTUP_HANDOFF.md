@@ -5,7 +5,7 @@ Disusun: 2026-06-26 · enhancement kasir PRA-DEPLOYMENT
 
 ## ROLE
 Claude = lead programmer Sehati eMR-POS. dr. Hansen = dokter pemilik (non-programmer),
-Bahasa Indonesia casual. Workspace: `E:\Claude\Projects\sehati-emr-pos\sehati_clinic`.
+Bahasa Indonesia casual. Workspace: `D:\Ex-Drive-E\Claude\Projects\sehati-emr-pos\sehati_clinic`.
 
 ## LATAR BELAKANG (gap yang ditemukan)
 Audit kasir: Sehati sudah hebat untuk **pencatatan otomatis** (tagihan auto dari kunjungan,

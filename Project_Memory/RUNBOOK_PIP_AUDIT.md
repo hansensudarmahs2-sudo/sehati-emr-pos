@@ -5,7 +5,7 @@
 
 ## Jalankan manual
 ```bash
-cd /mnt/e/Claude/Projects/sehati-emr-pos/sehati_clinic
+cd /mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos/sehati_clinic
 source .venv/bin/activate
 bash scripts/security_pip_audit.sh
 ```
@@ -45,7 +45,7 @@ Monitoring cepat: cek keberadaan file `logs/pip_audit/VULN_FOUND` (ada = perlu t
 
 ### Dev Windows (Task Scheduler)
 Program `wsl.exe`, Arguments:
-`-d Ubuntu bash -lc "cd /mnt/e/Claude/Projects/sehati-emr-pos/sehati_clinic && bash scripts/security_pip_audit.sh"`
+`-d Ubuntu bash -lc "cd /mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos/sehati_clinic && bash scripts/security_pip_audit.sh"`
 (tak perlu `source activate` lagi — skrip pakai `.venv` otomatis).
 
 ## Catatan

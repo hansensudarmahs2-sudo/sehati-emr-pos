@@ -14,12 +14,12 @@
 #
 # Pemakaian:  bash deploy/pull-backups.sh
 # Cron harian (desktop, sesudah jadwal backup mini PC 23:59):
-#   30 0 * * * bash /mnt/e/Claude/Projects/sehati-emr-pos/sehati_clinic/deploy/pull-backups.sh >> ~/sehati-pull.log 2>&1
+#   30 0 * * * bash /mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos/sehati_clinic/deploy/pull-backups.sh >> ~/sehati-pull.log 2>&1
 set -euo pipefail
 
 REMOTE="${SEHATI_REMOTE:-joderma-jemur@joderma-jemur}"
 REMOTE_DIR="${SEHATI_REMOTE_DIR:-/srv/sehati/backups}"
-DEST="${SEHATI_BACKUP_DEST:-/mnt/e/Claude/Backups/sehati}"
+DEST="${SEHATI_BACKUP_DEST:-/mnt/d/Ex-Drive-E/Claude/Backups/sehati}"
 KEEP="${SEHATI_KEEP:-60}"          # desktop = arsip lebih panjang dari mini PC (14)
 MAX_UMUR_JAM="${SEHATI_MAX_UMUR_JAM:-30}"  # ambang "cadangan basi"
 
