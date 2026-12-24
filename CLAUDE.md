@@ -39,9 +39,10 @@ Bahasa Indonesia, kasual. Jelaskan dampak, bukan mekanisme.
 
 ```bash
 cd /mnt/d/Ex-Drive-E/Claude/Projects/sehati-emr-pos/sehati_clinic
-./.venv/bin/python3 -m uvicorn app.main:app --reload --port 8001   # http://localhost:8001
-mysql -e "SQL"                                                    # ~/.my.cnf sudah berisi kredensial
-./.venv/bin/python3 -m alembic upgrade head
+source .venv/bin/activate
+uvicorn app.main:app --reload --port 8001     # http://localhost:8001
+mysql -e "SQL"                                # ~/.my.cnf sudah berisi kredensial
+alembic upgrade head
 ```
 
 **Laptop** (workspace sementara, `~/JoDerma/sehati-emr-pos`) — **aplikasi jalan di
@@ -281,10 +282,9 @@ Jangan lepaskan pagar itu.
 
 ## 8. Keadaan per 1 Oktober 2026
 
-▶ **MULAI DI SINI (2026-10-28):** `Project_Memory/HANDOFF_2026-10-28.md` — bayar dulu tahap 4
-(T4-1..T4-6) selesai di cabang `claude/hopeful-pasteur-172ozo` (sesi cloud; suite lulus di
-MySQL 8 Docker). BELUM di `main`, BELUM diuji layar. Berikutnya: uji layar dr. Hansen di desktop
-(U77–U83), lalu gabung ke `main`, lalu deploy tahap 1+2+4 bersama (di luar 12.00–22.00).
+▶ **MULAI DI SINI (2026-12-24):** `Project_Memory/HANDOFF_2026-12-24.md` — Mini PC sudah punya **528 pasien asli** (S3 least-privilege DB + S2 `pip-audit` cron sudah LIVE); `main` & GitHub tersinkron (Tahap 1+2+4 + keamanan Gelombang 2 + `healthcheck` + path `/mnt/d/Ex-Drive-E`); `.venv` sudah di-rebuild. Uji layar Tahap 4 (`U77–U83`) & blokir Admin SOAP ditunda — **jangan deploy ke Mini PC sebelum uji layar disetujui**.
+
+*(Handoff sebelumnya: `Project_Memory/HANDOFF_2026-10-28.md` & `HANDOFF_2026-10-25.md`.)*
 
 **Sudah jalan di klinik:** pendaftaran · antrian · SOAP + diagnosa terkode (ICD-10 &
 estetik internal) · tindakan · resep & racikan · apotek (termasuk tebus resep luar &

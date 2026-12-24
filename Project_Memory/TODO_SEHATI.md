@@ -1,6 +1,8 @@
 # TODO / PLAN — Sehati eMR-POS (living backlog)
 
-## 0. Backlog Keamanan Ditunda (Audit 2026-12-24 — 528 pasien asli)
+## 0. Backlog Keamanan & Uji Layar Ditunda (Audit 2026-12-24 — 528 pasien asli)
+- [ ] **Uji layar Bayar Dulu Tahap 4 (`U77–U83`)** — ditunda sementara (keputusan dr. Hansen 2026-12-24; panduan di `Project_Memory/PANDUAN_UJI_U77_U83.md`). Kode & 75 test integrasi sudah di `main`, **jangan deploy Tahap 1+2+4 ke Mini PC sebelum uji layar disetujui**.
+- [ ] **Uji layar blokir role `Admin` submit SOAP baru** — belum dicoba di browser (tombol mata NIK sudah dicoba).
 - [ ] **S5 — Kebijakan Password ≥ 12 karakter** (ditunda sementara atas keputusan dr. Hansen 2026-12-24): naikkan `min_length` dari 8 (buat staf) & 6 (reset password) di `app/schemas/staf.py` + `app/web/routes/staf.py` + `app/web/routes/profil.py` menjadi ≥ 12 karakter + tolak password umum.
 - [ ] **SSH Mini PC `PasswordAuthentication no`** (ditunda sementara atas keputusan dr. Hansen 2026-12-24): matikan login SSH berbasis password di `/etc/ssh/sshd_config` (pakai SSH key saja).
 - [ ] **S6 — 2FA TOTP Owner/Superadmin** (ditunda sementara).
